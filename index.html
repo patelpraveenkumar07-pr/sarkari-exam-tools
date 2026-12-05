@@ -3,54 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sarkari Exam Tools - Yojana & Exam Guide</title>
+  <title>Sarkari Exam 3-in-1 Tools - Yojana & Exam Guide</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 20px; }
-    .container { max-width: 500px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-top: 5px solid #0056b3; }
-    h1 { text-align: center; color: #0056b3; font-size: 22px; }
-    p.sub { text-align: center; color: #555; font-size: 14px; }
-    input, select, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; font-size: 15px; }
-    button { background: #28a745; color: #fff; border: none; font-weight: bold; cursor: pointer; }
-    .result { margin-top: 15px; padding: 15px; border-radius: 6px; display: none; font-weight: bold; text-align: center; }
-    .footer { text-align: center; margin-top: 20px; font-size: 13px; color: #666; }
+    body { font-family: Arial, sans-serif; background: #eef2f6; margin: 0; padding: 15px; }
+    .app-box { max-width: 480px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-top: 5px solid #0056b3; }
+    h1 { text-align: center; color: #0056b3; font-size: 20px; margin-bottom: 5px; }
+    .sub { text-align: center; color: #666; font-size: 13px; margin-bottom: 15px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 15px; }
+    .tab-btn { flex: 1; padding: 10px 5px; border: none; border-radius: 6px; background: #e9ecef; color: #333; font-weight: bold; cursor: pointer; font-size: 13px; }
+    .tab-btn.active { background: #0056b3; color: #fff; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    input, select, button.action { width: 100%; padding: 11px; margin-top: 10px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; font-size: 15px; }
+    button.action { background: #28a745; color: #fff; border: none; font-weight: bold; cursor: pointer; margin-top: 15px; }
+    .res-box { margin-top: 15px; padding: 12px; border-radius: 6px; display: none; font-weight: bold; text-align: center; font-size: 14px; }
+    .footer { text-align: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee; font-size: 13px; color: #555; }
     .footer a { color: #0056b3; text-decoration: none; font-weight: bold; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>🛠️ Sarkari Exam Quick Calculator</h1>
-    <p class="sub">Powered by Yojana &amp; Exam Guide (Hosted on GitHub)</p>
+  <div class="app-box">
+    <h1>🛠️ Sarkari Exam 3-in-1 Tools</h1>
+    <div class="sub">Developed by Praveen Kumar | Yojana &amp; Exam Guide</div>
 
-    <label><b>प्राप्तांक (Obtained Marks):</b></label>
-    <input type="number" id="obt" placeholder="जैसे: 420">
+    <div class="tabs">
+      <button id="btn1" class="tab-btn active" onclick="switchTab('tab1', 'btn1')">📊 % Calc</button>
+      <button id="btn2" class="tab-btn" onclick="switchTab('tab2', 'btn2')">🎂 SI Age</button>
+      <button id="btn3" class="tab-btn" onclick="switchTab('tab3', 'btn3')">🔐 Password</button>
+    </div>
 
-    <label style="display:block; margin-top:10px;"><b>पूर्णांक (Total Marks):</b></label>
-    <input type="number" id="tot" placeholder="जैसे: 500">
+    <div id="tab1" class="tab-content active">
+      <label><b>प्राप्तांक (Obtained Marks):</b></label>
+      <input type="number" id="obt" placeholder="जैसे: 410">
+      <label style="display:block; margin-top:10px;"><b>पूर्णांक (Total Marks):</b></label>
+      <input type="number" id="tot" placeholder="जैसे: 500">
+      <button class="action" onclick="runPerc()">प्रतिशत निकालें (Calculate %)</button>
+      <div id="res1" class="res-box"></div>
+    </div>
 
-    <button onclick="calcQuick()">प्रतिशत जांचें (Calculate %)</button>
-    <div id="res" class="result"></div>
+    <div id="tab2" class="tab-content">
+      <label><b>जन्मतिथि (Date of Birth):</b></label>
+      <input type="date" id="dob">
+      <label style="display:block; margin-top:10px;"><b>वर्ग (Category):</b></label>
+      <select id="cat">
+        <option value="28">General / EWS (अधिकतम 28 वर्ष)</option>
+        <option value="33">OBC / SC / ST (अधिकतम 33 वर्ष)</option>
+      </select>
+      <button class="action" onclick="runAge()">UP SI आयु जांचें</button>
+      <div id="res2" class="res-box"></div>
+    </div>
+
+    <div id="tab3" class="tab-content">
+      <label><b>सरकारी फॉर्म के लिए मज़बूत पासवर्ड:</b></label>
+      <input type="text" id="pwOut" readonly style="text-align:center; font-weight:bold; color:#155724; border:2px solid #28a745;">
+      <button class="action" onclick="runPass()">नया पासवर्ड बनाएं (Generate)</button>
+    </div>
 
     <div class="footer">
-      अधिक सरकारी योजनाओं व टूल्स के लिए विज़िट करें:<br>
+      सभी सरकारी योजनाओं और 9+ फ्री टूल्स के लिए विज़िट करें:<br>
       <a href="https://blogspot.com" target="_blank">👉 Yojana &amp; Exam Guide Official Website</a>
     </div>
   </div>
 
   <script>
-    function calcQuick() {
+    function switchTab(tabId, btnId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.getElementById(btnId).classList.add('active');
+    }
+    function runPerc() {
       var o = parseFloat(document.getElementById("obt").value);
       var t = parseFloat(document.getElementById("tot").value);
-      var r = document.getElementById("res");
+      var r = document.getElementById("res1");
       r.style.display = "block";
       if (isNaN(o) || isNaN(t) || t <= 0 || o > t) {
-        r.style.background = "#fff3cd"; r.style.color = "#856404";
-        r.innerHTML = "⚠️ कृपया सही अंक दर्ज करें!";
-        return;
+        r.style.background = "#fff3cd"; r.style.color = "#856404"; r.innerHTML = "⚠️ सही अंक दर्ज करें!"; return;
       }
-      var p = ((o / t) * 100).toFixed(2);
       r.style.background = "#d4edda"; r.style.color = "#155724";
-      r.innerHTML = "✅ आपका प्रतिशत: " + p + "%";
+      r.innerHTML = "✅ कुल प्रतिशत: " + ((o / t) * 100).toFixed(2) + "%";
     }
+    function runAge() {
+      var d = document.getElementById("dob").value;
+      var max = parseInt(document.getElementById("cat").value);
+      var r = document.getElementById("res2");
+      r.style.display = "block";
+      if (!d) { r.style.background = "#fff3cd"; r.style.color = "#856404"; r.innerHTML = "⚠️ जन्मतिथि चुनें!"; return; }
+      var age = 2026 - new Date(d).getFullYear();
+      if (new Date(d).getMonth() > 6) age--;
+      if (age >= 21 && age <= max) {
+        r.style.background = "#d4edda"; r.style.color = "#155724"; r.innerHTML = "✅ पात्र (Eligible)! आपकी आयु: " + age + " वर्ष";
+      } else {
+        r.style.background = "#f8d7da"; r.style.color = "#721c24"; r.innerHTML = "❌ अपात्र (Not Eligible)! आयु: " + age + " वर्ष";
+      }
+    }
+    function runPass() {
+      var chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789@#$%&";
+      var p = "A9@";
+      for (var i = 0; i < 7; i++) p += chars.charAt(Math.floor(Math.random() * chars.length));
+      document.getElementById("pwOut").value = p;
+    }
+    runPass();
   </script>
 </body>
 </html>
