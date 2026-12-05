@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarkari Exam Tools - Yojana & Exam Guide</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 20px; }
+    .container { max-width: 500px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-top: 5px solid #0056b3; }
+    h1 { text-align: center; color: #0056b3; font-size: 22px; }
+    p.sub { text-align: center; color: #555; font-size: 14px; }
+    input, select, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; font-size: 15px; }
+    button { background: #28a745; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+    .result { margin-top: 15px; padding: 15px; border-radius: 6px; display: none; font-weight: bold; text-align: center; }
+    .footer { text-align: center; margin-top: 20px; font-size: 13px; color: #666; }
+    .footer a { color: #0056b3; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛠️ Sarkari Exam Quick Calculator</h1>
+    <p class="sub">Powered by Yojana &amp; Exam Guide (Hosted on GitHub)</p>
+
+    <label><b>प्राप्तांक (Obtained Marks):</b></label>
+    <input type="number" id="obt" placeholder="जैसे: 420">
+
+    <label style="display:block; margin-top:10px;"><b>पूर्णांक (Total Marks):</b></label>
+    <input type="number" id="tot" placeholder="जैसे: 500">
+
+    <button onclick="calcQuick()">प्रतिशत जांचें (Calculate %)</button>
+    <div id="res" class="result"></div>
+
+    <div class="footer">
+      अधिक सरकारी योजनाओं व टूल्स के लिए विज़िट करें:<br>
+      <a href="https://blogspot.com" target="_blank">👉 Yojana &amp; Exam Guide Official Website</a>
+    </div>
+  </div>
+
+  <script>
+    function calcQuick() {
+      var o = parseFloat(document.getElementById("obt").value);
+      var t = parseFloat(document.getElementById("tot").value);
+      var r = document.getElementById("res");
+      r.style.display = "block";
+      if (isNaN(o) || isNaN(t) || t <= 0 || o > t) {
+        r.style.background = "#fff3cd"; r.style.color = "#856404";
+        r.innerHTML = "⚠️ कृपया सही अंक दर्ज करें!";
+        return;
+      }
+      var p = ((o / t) * 100).toFixed(2);
+      r.style.background = "#d4edda"; r.style.color = "#155724";
+      r.innerHTML = "✅ आपका प्रतिशत: " + p + "%";
+    }
+  </script>
+</body>
+</html>
