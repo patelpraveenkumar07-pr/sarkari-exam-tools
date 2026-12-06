@@ -1,83 +1,121 @@
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
   <meta charset="UTF-8">
-  <title>Yojana & Exam Guide - Talent Exam Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Cloud Database Test - Praveen Kumar</title>
   <style>
-    body { font-family: Arial, sans-serif; padding: 15px; background: #f4f6f9; }
-    .box { background: white; padding: 20px; border-radius: 10px; max-width: 420px; margin: auto; box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
-    .admit-card { border: 2px dashed #0d47a1; padding: 15px; margin-top: 20px; background: #eef6ff; display: none; border-radius: 8px; }
-    .exam-box { display: none; margin-top: 20px; border-top: 2px solid #cbd5e1; padding-top: 15px; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 20px; color: #222; }
+    .container { max-width: 500px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    h2 { color: #0d47a1; text-align: center; margin-top: 0; }
+    input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; font-size: 16px; }
+    button { background: #1976d2; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+    button:hover { background: #0d47a1; }
+    .status { text-align: center; font-weight: bold; margin: 10px 0; color: #2e7d32; }
+    .card { background: #e3f2fd; padding: 12px; border-left: 4px solid #1565c0; border-radius: 6px; margin-top: 10px; }
   </style>
 </head>
 <body>
 
-<div class="box">
-  <h3 style="color:#0d47a1; text-align:center;">🎓 टैलेंट सर्च एग्जाम पोर्टल (Demo)</h3>
+<div class="container">
+  <h2>🎓 लाइव छात्र रजिस्ट्रेशन (Cloud Database)</h2>
   
-  <!-- स्टेप 1: रजिस्ट्रेशन -->
-  <input type="text" id="studentName" placeholder="अपना पूरा नाम लिखें" style="width:94%; padding:10px; margin-bottom:10px; border:1px solid #ccc; border-radius:5px;">
-  <input type="text" id="studentCity" placeholder="अपना जिला (जैसे: प्रयागराज)" style="width:94%; padding:10px; margin-bottom:12px; border:1px solid #ccc; border-radius:5px;">
+  <input type="text" id="studentName" placeholder="छात्र का पूरा नाम लिखें" required>
+  <input type="tel" id="studentMobile" placeholder="मोबाइल नंबर (10 अंक)" maxlength="10" required>
+  <select id="studentCourse">
+    <option value="UP Police / SSC GK">UP Police / SSC GK</option>
+    <option value="CCC / Computer Course">CCC / Computer Course</option>
+    <option value="Talent Scholarship Exam">Talent Scholarship Exam</option>
+  </select>
   
-  <button onclick="generateAdmitCard()" style="background:#16a34a; color:white; padding:11px; width:100%; border:none; border-radius:6px; font-weight:bold; font-size:15px;">रजिस्ट्रेशन करें और एडमिट कार्ड पाएं</button>
+  <button id="saveBtn">क्लाउड डेटाबेस में सेव करें 🚀</button>
+  <div id="statusMsg" class="status"></div>
 
-  <!-- स्टेप 2: एडमिट कार्ड -->
-  <div id="admitCardBox" class="admit-card">
-    <h4 style="margin:0 0 10px 0; color:#0d47a1; text-align:center;">--- प्रवेश पत्र (ADMIT CARD) ---</h4>
-    <p style="margin:5px 0;"><strong>रोल नंबर:</strong> <span id="rollNo" style="color:#d97706; font-weight:bold;"></span></p>
-    <p style="margin:5px 0;"><strong>अभ्यर्थी का नाम:</strong> <span id="showName"></span></p>
-    <p style="margin:5px 0;"><strong>परीक्षा शहर:</strong> <span id="showCity"></span></p>
-    <button onclick="startExam()" style="background:#0d47a1; color:white; padding:10px; width:100%; border:none; border-radius:5px; margin-top:12px; font-weight:bold;">परीक्षा शुरू करें (Start Exam) ➔</button>
-  </div>
-
-  <!-- स्टेप 3: ऑनलाइन परीक्षा और रिज़ल्ट -->
-  <div id="examBox" class="exam-box">
-    <h4 style="color:#1e293b; margin-top:0;">📝 प्रश्न 1: संगम नगरी के नाम से किस शहर को जाना जाता है?</h4>
-    <select id="q1" style="width:100%; padding:10px; margin-bottom:12px; border-radius:5px;">
-      <option value="">-- अपना उत्तर चुनें --</option>
-      <option value="लखनऊ">लखनऊ</option>
-      <option value="प्रयागराज">प्रयागराज</option>
-      <option value="कानपुर">कानपुर</option>
-    </select>
-
-    <button onclick="submitExam()" style="background:#d97706; color:white; padding:11px; width:100%; border:none; border-radius:6px; font-weight:bold;">पेपर सबमिट करें और रिज़ल्ट देखें</button>
-    <div id="examResult" style="font-weight:bold; color:#15803d; margin-top:14px; font-size:16px; text-align:center;"></div>
-  </div>
+  <hr>
+  <h3>📋 लाइव रजिस्टर्ड छात्र (सीधे Firebase से):</h3>
+  <div id="studentList">डेटा लोड हो रहा है...</div>
 </div>
 
-<script>
-  function generateAdmitCard() {
-    let name = document.getElementById("studentName").value;
-    let city = document.getElementById("studentCity").value;
+<!-- Firebase SDK कनेक्शन -->
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getFirestore, collection, addDoc, getDocs, serverTimestamp } from "https://gstatic.com";
 
-    if (name === "" || city === "") {
-      alert("कृपया नाम और जिला दोनों भरें!");
+  // =========================================================
+  // 👇 यहाँ अपना सेव किया हुआ firebaseConfig पेस्ट करें 👇
+  const firebaseConfig = {
+    apiKey: "यहाँ_अपनी_API_KEY_डालें",
+    authDomain: "https://firebaseapp.com",
+    projectId: "sarkari-exam-portal",
+    storageBucket: "sarkari-exam-portal.firebasestorage.app",
+    messagingSenderId: "1087723328312",
+    appId: "यहाँ_अपनी_APP_ID_डालें"
+  };
+  // =========================================================
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const saveBtn = document.getElementById("saveBtn");
+  const statusMsg = document.getElementById("statusMsg");
+  const studentList = document.getElementById("studentList");
+
+  // 1. डेटाबेस में डेटा सेव करने का फंक्शन
+  saveBtn.addEventListener("click", async () => {
+    const name = document.getElementById("studentName").value.trim();
+    const mobile = document.getElementById("studentMobile").value.trim();
+    const course = document.getElementById("studentCourse").value;
+
+    if (!name || mobile.length !== 10) {
+      alert("कृपया सही नाम और 10 अंकों का मोबाइल नंबर डालें!");
       return;
     }
 
-    let randomNum = Math.floor(1000 + Math.random() * 9000);
-    document.getElementById("rollNo").innerText = "YEG-" + randomNum;
-    document.getElementById("showName").innerText = name;
-    document.getElementById("showCity").innerText = city;
-    document.getElementById("admitCardBox").style.display = "block";
-  }
+    saveBtn.disabled = true;
+    statusMsg.innerText = "डेटा क्लाउड पर भेजा जा रहा है...";
 
-  function startExam() {
-    document.getElementById("examBox").style.display = "block";
-  }
+    try {
+      await addDoc(collection(db, "students"), {
+        name: name,
+        mobile: mobile,
+        course: course,
+        createdAt: serverTimestamp()
+      });
+      statusMsg.innerText = "✅ सफलतापूर्वक क्लाउड डेटाबेस में सेव हो गया!";
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentMobile").value = "";
+      loadStudents(); // लिस्ट को तुरंत अपडेट करें
+    } catch (error) {
+      statusMsg.style.color = "red";
+      statusMsg.innerText = "❌ एरर: " + error.message;
+    }
+    saveBtn.disabled = false;
+  });
 
-  function submitExam() {
-    let ans1 = document.getElementById("q1").value;
-    let studentName = document.getElementById("studentName").value;
-    let roll = document.getElementById("rollNo").innerText;
-    let score = 0;
-
-    if (ans1 === "प्रयागराज") {
-      score = 10;
+  // 2. डेटाबेस से लाइव डेटा पढ़कर स्क्रीन पर दिखाने का फंक्शन
+  async function loadStudents() {
+    studentList.innerHTML = "लोड हो रहा है...";
+    const querySnapshot = await getDocs(collection(db, "students"));
+    studentList.innerHTML = "";
+    
+    if (querySnapshot.empty) {
+      studentList.innerHTML = "<p>अभी कोई रजिस्ट्रेशन नहीं हुआ है। पहला फॉर्म भरें!</p>";
+      return;
     }
 
-    document.getElementById("examResult").innerText = "बधाई हो " + studentName + " (" + roll + ")! आपका स्कोर: " + score + " / 10";
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      studentList.innerHTML += `
+        <div class="card">
+          <strong>👤 ${data.name}</strong><br>
+          📱 मोबाइल: ${data.mobile} | 📚 कोर्स: ${data.course}
+        </div>
+      `;
+    });
   }
+
+  // पेज खुलते ही डेटा लोड करें
+  loadStudents();
 </script>
 
 </body>
