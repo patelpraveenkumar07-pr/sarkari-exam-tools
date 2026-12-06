@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praveen Mart - Live Order Engine</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; padding: 15px; background: #e8f5e9; margin: 0; }
+    .box { max-width: 480px; margin: auto; background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.15); }
+    h2 { color: #1b5e20; text-align: center; margin-top: 0; }
+    input, select, button { width: 100%; padding: 12px; margin: 8px 0; font-size: 16px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; }
+    button { background: #25D366; color: #fff; border: none; font-weight: bold; cursor: pointer; font-size: 17px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+    .order-item { background: #f1f8e9; border-left: 4px solid #2e7d32; padding: 10px; margin-top: 10px; border-radius: 6px; font-size: 14px; }
+  </style>
+</head>
+<body>
+<div class="box">
+  <h2>🛒 Praveen Mart - लाइव ऑर्डर सिस्टम</h2>
+  
+  <input type="text" id="cname" placeholder="ग्राहक का पूरा नाम" required>
+  <input type="tel" id="cmob" placeholder="मोबाइल नंबर (10 अंक)" maxlength="10" required>
+  <select id="citem">
+    <option value="ताज़ा टमाटर (1 Kg) - ₹40">ताज़ा टमाटर (1 Kg) - ₹40</option>
+    <option value="आलू (2 Kg) - ₹50">आलू (2 Kg) - ₹50</option>
+    <option value="प्याज (1 Kg) - ₹35">प्याज (1 Kg) - ₹35</option>
+  </select>
+  <input type="text" id="caddr" placeholder="पूरा पता (गांव / मोहल्ला)" required>
+
+  <button onclick="sendOrder()">📲 WhatsApp पर ऑर्डर कन्फर्म करें 🚀</button>
+  
+  <hr>
+  <h3>📋 आज के कन्फर्म ऑर्डर्स (Admin Record):</h3>
+  <div id="orderHistory">अभी कोई ऑर्डर नहीं है।</div>
+</div>
+
+<script>
+  // आपका WhatsApp नंबर (91 के साथ)
+  const OWNER_WHATSAPP = "917355025513";
+
+  function sendOrder() {
+    const name = document.getElementById("cname").value.trim();
+    const mobile = document.getElementById("cmob").value.trim();
+    const item = document.getElementById("citem").value;
+    const addr = document.getElementById("caddr").value.trim();
+
+    if (!name || mobile.length !== 10 || !addr) {
+      alert("कृपया नाम, 10 अंकों का मोबाइल नंबर और पूरा पता भरें!");
+      return;
+    }
+
+    const orderId = "PM" + Math.floor(1000 + Math.random() * 9000);
+    const time = new Date().toLocaleTimeString();
+
+    // 1. लोकल रिकॉर्ड में सेव करें
+    const orders = JSON.parse(localStorage.getItem("pm_orders") || "[]");
+    orders.unshift({ orderId, name, mobile, item, addr, time });
+    localStorage.setItem("pm_orders", JSON.stringify(orders));
+    renderOrders();
+
+    // 2. सीधा WhatsApp मैसेज तैयार करें
+    const text = `*🛒 नया ऑर्डर - Praveen Mart*%0A` +
+                 `*ऑर्डर ID:* ${orderId}%0A` +
+                 `*ग्राहक:* ${name}%0A` +
+                 `*मोबाइल:* ${mobile}%0A` +
+                 `*सामान:* ${item}%0A` +
+                 `*पता:* ${addr}%0A` +
+                 `*समय:* ${time}`;
+
+    window.open(`https://wa.me{OWNER_WHATSAPP}?text=${text}`, "_blank");
+  }
+
+  function renderOrders() {
+    const orders = JSON.parse(localStorage.getItem("pm_orders") || "[]");
+    const box = document.getElementById("orderHistory");
+    if (orders.length === 0) return;
+    box.innerHTML = orders.map(o => `
+      <div class="order-item">
+        <strong>#${o.orderId} | ${o.name}</strong> (${o.mobile})<br>
+        🛍️ ${o.item}<br>
+        📍 ${o.addr} <small>⏰ ${o.time}</small>
+      </div>
+    `).join("");
+  }
+
+  renderOrders();
+</script>
+</body>
+</html>
