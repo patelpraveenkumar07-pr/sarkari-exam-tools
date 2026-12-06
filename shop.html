@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Sabzi Mandi - Online Order Demo</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0fdf4; margin: 0; padding: 12px; color: #1e293b; }
+    .app { max-width: 460px; margin: auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; }
+    .top-bar { background: linear-gradient(135deg, #15803d, #22c55e); color: white; padding: 18px; text-align: center; }
+    .top-bar h2 { margin: 0; font-size: 20px; }
+    .top-bar p { margin: 4px 0 0; font-size: 13px; color: #dcfce7; }
+    .items { padding: 15px; }
+    .item-card { display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; margin-bottom: 10px; background: #f8fafc; }
+    .item-info h4 { margin: 0; font-size: 16px; color: #0f172a; }
+    .item-info span { font-size: 14px; color: #15803d; font-weight: bold; }
+    .qty-box button { background: #16a34a; color: white; border: none; width: 30px; height: 30px; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; }
+    .qty-box span { margin: 0 10px; font-weight: bold; font-size: 16px; }
+    .cart-summary { background: #fffbeb; border-top: 2px solid #f59e0b; padding: 16px; }
+    input, select { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    .order-btn { background: #15803d; color: white; width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    .receipt { display: none; background: #ecfdf5; border: 2px solid #16a34a; padding: 15px; border-radius: 8px; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="top-bar">
+    <h2>🥬 ताज़ा सब्ज़ी मंडी (होम डिलीवरी Demo)</h2>
+    <p>घर बैठे ताज़ी सब्ज़ियाँ ऑर्डर करें • 30 मिनट में डिलीवरी</p>
+  </div>
+
+  <!-- सब्ज़ियों की लिस्ट -->
+  <div class="items">
+    <div class="item-card">
+      <div class="item-info"><h4>🥔 ताज़ा आलू (Potato)</h4><span>₹25 / किलो</span></div>
+      <div class="qty-box">
+        <button onclick="changeQty('aloo', -1)">-</button>
+        <span id="qty-aloo">0</span>
+        <button onclick="changeQty('aloo', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="item-info"><h4>🍅 लाल टमाटर (Tomato)</h4><span>₹40 / किलो</span></div>
+      <div class="qty-box">
+        <button onclick="changeQty('tamatar', -1)">-</button>
+        <span id="qty-tamatar">0</span>
+        <button onclick="changeQty('tamatar', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="item-info"><h4>🧅 प्याज (Onion)</h4><span>₹35 / किलो</span></div>
+      <div class="qty-box">
+        <button onclick="changeQty('pyaj', -1)">-</button>
+        <span id="qty-pyaj">0</span>
+        <button onclick="changeQty('pyaj', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="item-info"><h4>🥦 हरी गोभी (Cauliflower)</h4><span>₹30 / पीस</span></div>
+      <div class="qty-box">
+        <button onclick="changeQty('gobhi', -1)">-</button>
+        <span id="qty-gobhi">0</span>
+        <button onclick="changeQty('gobhi', 1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- बिल और डिलीवरी पता -->
+  <div class="cart-summary">
+    <h3 style="margin:0 0 10px 0; color:#b45309;">🛒 कुल बिल (Total Bill): ₹<span id="totalBill">0</span></h3>
+    
+    <input type="text" id="custName" placeholder="ग्राहक का नाम लिखें">
+    <input type="text" id="custAddress" placeholder="पूरा पता (गाँव / मोहल्ला / लैंडमार्क)">
+    <select id="payMode">
+      <option value="Cash on Delivery (घर पर नकद)">💵 Cash on Delivery (डिलीवरी पर नकद)</option>
+      <option value="Online UPI / QR Payment">📱 Online UPI / QR कोड पेमेंट</option>
+    </select>
+
+    <button class="order-btn" onclick="placeOrder()">✅ ऑर्डर बुक करें (Place Order)</button>
+
+    <!-- ऑर्डर रसीद -->
+    <div id="orderReceipt" class="receipt"></div>
+  </div>
+</div>
+
+<script>
+  let cart = { aloo: 0, tamatar: 0, pyaj: 0, gobhi: 0 };
+  let prices = { aloo: 25, tamatar: 40, pyaj: 35, gobhi: 30 };
+
+  function changeQty(item, change) {
+    if (cart[item] + change >= 0) {
+      cart[item] += change;
+      document.getElementById("qty-" + item).innerText = cart[item];
+      calculateBill();
+    }
+  }
+
+  function calculateBill() {
+    let total = (cart.aloo * prices.aloo) + (cart.tamatar * prices.tamatar) + (cart.pyaj * prices.pyaj) + (cart.gobhi * prices.gobhi);
+    document.getElementById("totalBill").innerText = total;
+    return total;
+  }
+
+  function placeOrder() {
+    let total = calculateBill();
+    let name = document.getElementById("custName").value.trim();
+    let address = document.getElementById("custAddress").value.trim();
+    let pay = document.getElementById("payMode").value;
+
+    if (total === 0) {
+      alert("कृपया कम से कम 1 सब्ज़ी कार्ट में जोड़ें!");
+      return;
+    }
+    if (!name || !address) {
+      alert("कृपया अपना नाम और डिलीवरी का पता भरें!");
+      return;
+    }
+
+    let orderId = "ORD-" + Math.floor(1000 + Math.random() * 9000);
+    let receiptBox = document.getElementById("orderReceipt");
+    receiptBox.style.display = "block";
+    receiptBox.innerHTML = "<h4 style='margin:0 0 8px 0; color:#15803d;'>🎉 ऑर्डर सफलतापूर्वक बुक हो गया!</h4>" +
+      "<p style='margin:4px 0;'><strong>ऑर्डर नंबर:</strong> " + orderId + "</p>" +
+      "<p style='margin:4px 0;'><strong>ग्राहक:</strong> " + name + "</p>" +
+      "<p style='margin:4px 0;'><strong>पता:</strong> " + address + "</p>" +
+      "<p style='margin:4px 0;'><strong>भुगतान:</strong> " + pay + "</p>" +
+      "<p style='margin:4px 0; font-size:16px;'><strong>कुल देय राशि: ₹" + total + "</strong></p>";
+  }
+</script>
+
+</body>
+</html>
