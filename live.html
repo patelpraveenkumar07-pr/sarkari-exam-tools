@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Test - Praveen</title>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #eef2f6; }
+    .box { max-width: 450px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    input, button { width: 100%; padding: 12px; margin: 8px 0; font-size: 16px; box-sizing: border-box; }
+    button { background: #0d47a1; color: #fff; border: none; border-radius: 6px; font-weight: bold; }
+    .item { background: #e3f2fd; padding: 10px; margin-top: 8px; border-radius: 6px; border-left: 4px solid #0d47a1; }
+  </style>
+</head>
+<body>
+<div class="box">
+  <h3>🚀 लाइव डेटाबेस (Jio/Mobile Fix)</h3>
+  <input type="text" id="sname" placeholder="अपना नाम लिखें">
+  <input type="tel" id="smob" placeholder="मोबाइल नंबर">
+  <button onclick="saveNow()">सेव करें</button>
+  <p id="msg" style="font-weight:bold;"></p>
+  <hr>
+  <div id="list">लोड हो रहा है...</div>
+</div>
+
+<script>
+  firebase.initializeApp({
+    apiKey: "AIzaSyBEMLveAdpZc2j1fznEEFpKF4u_-gf4uvw",
+    authDomain: "https://firebaseapp.com",
+    projectId: "sarkari-exam-portal"
+  });
+
+  // मोबाइल नेटवर्क पर अटकने से बचाने वाली जादुई सेटिंग:
+  const db = firebase.firestore();
+  db.settings({ experimentalForceLongPolling: true });
+
+  function saveNow() {
+    const n = document.getElementById("sname").value.trim();
+    const m = document.getElementById("smob").value.trim();
+    const msg = document.getElementById("msg");
+    if(!n || !m) return alert("नाम और नंबर दोनों भरें!");
+    
+    msg.style.color = "blue";
+    msg.innerText = "⏳ सेव हो रहा है...";
+    
+    db.collection("students").add({ name: n, mobile: m })
+      .then(() => {
+        msg.style.color = "green";
+        msg.innerText = "✅ 100% सेव हो गया!";
+        document.getElementById("sname").value = "";
+        document.getElementById("smob").value = "";
+        showData();
+      })
+      .catch(e => {
+        msg.style.color = "red";
+        msg.innerText = "❌ एरर: " + e.message;
+      });
+  }
+
+  function showData() {
+    db.collection("students").get()
+      .then(snap => {
+        let html = "";
+        snap.forEach(d => {
+          html += `<div class="item">👤 <b>${d.data().name}</b> - 📱 ${d.data().mobile}</div>`;
+        });
+        document.getElementById("list").innerHTML = html || "अभी कोई डेटा नहीं है।";
+      })
+      .catch(e => {
+        document.getElementById("list").innerHTML = "<span style='color:red;'>एरर: " + e.message + "</span>";
+      });
+  }
+  showData();
+</script>
+</body>
+</html>
