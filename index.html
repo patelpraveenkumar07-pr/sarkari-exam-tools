@@ -1,109 +1,225 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sarkari Exam 3-in-1 Tools - Yojana & Exam Guide</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pragati Talent Exam & Admit Card Portal 2026</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #eef2f6; margin: 0; padding: 15px; }
-    .app-box { max-width: 480px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-top: 5px solid #0056b3; }
-    h1 { text-align: center; color: #0056b3; font-size: 20px; margin-bottom: 5px; }
-    .sub { text-align: center; color: #666; font-size: 13px; margin-bottom: 15px; }
-    .tabs { display: flex; gap: 6px; margin-bottom: 15px; }
-    .tab-btn { flex: 1; padding: 10px 5px; border: none; border-radius: 6px; background: #e9ecef; color: #333; font-weight: bold; cursor: pointer; font-size: 13px; }
-    .tab-btn.active { background: #0056b3; color: #fff; }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-    input, select, button.action { width: 100%; padding: 11px; margin-top: 10px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; font-size: 15px; }
-    button.action { background: #28a745; color: #fff; border: none; font-weight: bold; cursor: pointer; margin-top: 15px; }
-    .res-box { margin-top: 15px; padding: 12px; border-radius: 6px; display: none; font-weight: bold; text-align: center; font-size: 14px; }
-    .footer { text-align: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee; font-size: 13px; color: #555; }
-    .footer a { color: #0056b3; text-decoration: none; font-weight: bold; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background: #eef2ff; color: #1e293b; padding-bottom: 40px; }
+    header { background: linear-gradient(135deg, #1e3a8a, #312e81); color: #fff; padding: 20px 15px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+    header h1 { font-size: 1.45rem; margin-bottom: 5px; }
+    header p { font-size: 0.9rem; opacity: 0.9; }
+    .container { max-width: 850px; margin: 20px auto; padding: 0 15px; }
+    .box { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid #cbd5e1; }
+    .section-title { font-size: 1.15rem; color: #1e3a8a; margin-bottom: 15px; border-left: 4px solid #1e3a8a; padding-left: 10px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
+    .btn-submit { background: #1e3a8a; color: #fff; border: none; padding: 13px; width: 100%; border-radius: 8px; font-size: 1.05rem; font-weight: bold; cursor: pointer; margin-top: 8px; }
+    .btn-submit:hover { background: #172554; }
+    
+    /* Admit Card Box */
+    #admitCardSection { display: none; border: 2px dashed #1e3a8a; background: #f8fafc; }
+    .admit-header { text-align: center; border-bottom: 2px solid #1e3a8a; padding-bottom: 10px; margin-bottom: 15px; }
+    .admit-header h2 { color: #1e3a8a; font-size: 1.25rem; }
+    .admit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.95rem; margin-bottom: 15px; }
+    .admit-grid div { background: #fff; padding: 8px 10px; border-radius: 6px; border: 1px solid #e2e8f0; }
+    .btn-wa { background: #16a34a; color: #fff; border: none; padding: 11px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 8px; }
+    .btn-print { background: #475569; color: #fff; border: none; padding: 10px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
+    /* Admin Table */
+    .admin-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .btn-excel { background: #047857; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .btn-clear { background: #dc2626; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #f1f5f9; }
+    @media print {
+      body * { visibility: hidden; }
+      #admitCardSection, #admitCardSection * { visibility: visible; }
+      #admitCardSection { position: absolute; left: 0; top: 0; width: 100%; border: 2px solid #000; }
+      .no-print { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="app-box">
-    <h1>🛠️ Sarkari Exam 3-in-1 Tools</h1>
-    <div class="sub">Developed by Praveen Kumar | Yojana &amp; Exam Guide</div>
 
-    <div class="tabs">
-      <button id="btn1" class="tab-btn active" onclick="switchTab('tab1', 'btn1')">📊 % Calc</button>
-      <button id="btn2" class="tab-btn" onclick="switchTab('tab2', 'btn2')">🎂 SI Age</button>
-      <button id="btn3" class="tab-btn" onclick="switchTab('tab3', 'btn3')">🔐 Password</button>
+<header>
+  <h1>🎓 Pragati Talent & Mock Exam 2026</h1>
+  <p>प्रयागराज छात्र प्रतिभा परीक्षा — ऑनलाइन रजिस्ट्रेशन व तुरंत एडमिट कार्ड</p>
+</header>
+
+<div class="container">
+  <div class="box">
+    <h2 class="section-title">1. छात्र पंजीकरण फॉर्म (Student Registration)</h2>
+    <div class="form-group">
+      <label>छात्र का पूरा नाम *</label>
+      <input type="text" id="stuName" placeholder="उदा. प्रवीण कुमार" />
     </div>
-
-    <div id="tab1" class="tab-content active">
-      <label><b>प्राप्तांक (Obtained Marks):</b></label>
-      <input type="number" id="obt" placeholder="जैसे: 410">
-      <label style="display:block; margin-top:10px;"><b>पूर्णांक (Total Marks):</b></label>
-      <input type="number" id="tot" placeholder="जैसे: 500">
-      <button class="action" onclick="runPerc()">प्रतिशत निकालें (Calculate %)</button>
-      <div id="res1" class="res-box"></div>
+    <div class="form-group">
+      <label>पिता का नाम *</label>
+      <input type="text" id="fatherName" placeholder="पिता का नाम लिखें" />
     </div>
-
-    <div id="tab2" class="tab-content">
-      <label><b>जन्मतिथि (Date of Birth):</b></label>
-      <input type="date" id="dob">
-      <label style="display:block; margin-top:10px;"><b>वर्ग (Category):</b></label>
-      <select id="cat">
-        <option value="28">General / EWS (अधिकतम 28 वर्ष)</option>
-        <option value="33">OBC / SC / ST (अधिकतम 33 वर्ष)</option>
+    <div class="form-group">
+      <label>कक्षा / वर्ग चुनें *</label>
+      <select id="stuClass">
+        <option value="Class 9th - 10th">Class 9th - 10th (Junior)</option>
+        <option value="Class 11th - 12th">Class 11th - 12th (Senior)</option>
+        <option value="Graduation / Competitive">Graduation / SSC & UP Police Prep</option>
       </select>
-      <button class="action" onclick="runAge()">UP SI आयु जांचें</button>
-      <div id="res2" class="res-box"></div>
     </div>
-
-    <div id="tab3" class="tab-content">
-      <label><b>सरकारी फॉर्म के लिए मज़बूत पासवर्ड:</b></label>
-      <input type="text" id="pwOut" readonly style="text-align:center; font-weight:bold; color:#155724; border:2px solid #28a745;">
-      <button class="action" onclick="runPass()">नया पासवर्ड बनाएं (Generate)</button>
+    <div class="form-group">
+      <label>स्कूल / कॉलेज का नाम *</label>
+      <input type="text" id="schoolName" placeholder="उदा. करछना इंटर कॉलेज, प्रयागराज" />
     </div>
-
-    <div class="footer">
-      सभी सरकारी योजनाओं और 9+ फ्री टूल्स के लिए विज़िट करें:<br>
-      <a href="https://blogspot.com" target="_blank">👉 Yojana &amp; Exam Guide Official Website</a>
+    <div class="form-group">
+      <label>मोबाइल / WhatsApp नंबर *</label>
+      <input type="tel" id="stuPhone" placeholder="10 अंकों का मोबाइल नंबर" />
     </div>
+    <button class="btn-submit" onclick="registerStudent()">✅ रजिस्ट्रेशन करें व एडमिट कार्ड पाएं</button>
   </div>
 
-  <script>
-    function switchTab(tabId, btnId) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      document.getElementById(btnId).classList.add('active');
+  <div class="box" id="admitCardSection">
+    <div class="admit-header">
+      <h2>🪪 PROVISIONAL ADMIT CARD 2026</h2>
+      <p>Pragati Talent & Mock Exam Portal (Prayagraj)</p>
+    </div>
+    <div class="admit-grid">
+      <div><strong>रोल नंबर:</strong> <span id="acRoll" style="color:#dc2626;font-weight:bold;"></span></div>
+      <div><strong>पंजीकरण तिथि:</strong> <span id="acDate"></span></div>
+      <div><strong>छात्र का नाम:</strong> <span id="acName"></span></div>
+      <div><strong>पिता का नाम:</strong> <span id="acFather"></span></div>
+      <div><strong>वर्ग (Category):</strong> <span id="acClass"></span></div>
+      <div><strong>मोबाइल:</strong> <span id="acPhone"></span></div>
+      <div style="grid-column: 1 / -1;"><strong>स्कूल/कॉलेज:</strong> <span id="acSchool"></span></div>
+    </div>
+    <button class="btn-wa no-print" onclick="sendAdmitWhatsApp()">📲 एडमिट कार्ड WhatsApp पर भेजें</button>
+    <button class="btn-print no-print" onclick="window.print()">🖨️ एडमिट कार्ड प्रिंट / PDF सेव करें</button>
+  </div>
+
+  <div class="box">
+    <div class="admin-top">
+      <h2 class="section-title" style="margin:0;">2. Admin Student Record (<span id="stuCount">0</span> छात्र)</h2>
+      <div>
+        <button class="btn-excel" onclick="downloadStudentCSV()">📥 Download Excel (.CSV)</button>
+        <button class="btn-clear" onclick="clearStudents()">🗑️ साफ़ करें</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll No.</th>
+            <th>छात्र का नाम</th>
+            <th>वर्ग</th>
+            <th>स्कूल / मोबाइल</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+  const ADMIN_WHATSAPP = "917355025513";
+  let lastRegistered = null;
+
+  function registerStudent() {
+    const name = document.getElementById("stuName").value.trim();
+    const father = document.getElementById("fatherName").value.trim();
+    const stuClass = document.getElementById("stuClass").value;
+    const school = document.getElementById("schoolName").value.trim();
+    const phone = document.getElementById("stuPhone").value.trim();
+
+    if (!name || !father || !school || !phone) {
+      alert("कृपया सभी ज़रूरी जानकारी भरें।");
+      return;
     }
-    function runPerc() {
-      var o = parseFloat(document.getElementById("obt").value);
-      var t = parseFloat(document.getElementById("tot").value);
-      var r = document.getElementById("res1");
-      r.style.display = "block";
-      if (isNaN(o) || isNaN(t) || t <= 0 || o > t) {
-        r.style.background = "#fff3cd"; r.style.color = "#856404"; r.innerHTML = "⚠️ सही अंक दर्ज करें!"; return;
-      }
-      r.style.background = "#d4edda"; r.style.color = "#155724";
-      r.innerHTML = "✅ कुल प्रतिशत: " + ((o / t) * 100).toFixed(2) + "%";
+
+    const rollNo = "PTE26-" + Math.floor(1000 + Math.random() * 9000);
+    const regDate = new Date().toLocaleDateString("hi-IN");
+
+    const studentObj = { rollNo, regDate, name, father, stuClass, school, phone };
+    lastRegistered = studentObj;
+
+    const list = JSON.parse(localStorage.getItem("exam_students_v1") || "[]");
+    list.unshift(studentObj);
+    localStorage.setItem("exam_students_v1", JSON.stringify(list));
+
+    document.getElementById("acRoll").innerText = rollNo;
+    document.getElementById("acDate").innerText = regDate;
+    document.getElementById("acName").innerText = name;
+    document.getElementById("acFather").innerText = father;
+    document.getElementById("acClass").innerText = stuClass;
+    document.getElementById("acPhone").innerText = phone;
+    document.getElementById("acSchool").innerText = school;
+
+    document.getElementById("admitCardSection").style.display = "block";
+    document.getElementById("admitCardSection").scrollIntoView({ behavior: "smooth" });
+
+    renderStudentTable();
+  }
+
+  function sendAdmitWhatsApp() {
+    if (!lastRegistered) return;
+    const s = lastRegistered;
+    const msg = `*नया छात्र रजिस्ट्रेशन - Pragati Exam 2026*%0A` +
+                `*Roll No:* ${s.rollNo}%0A` +
+                `*छात्र का नाम:* ${s.name}%0A` +
+                `*पिता का नाम:* ${s.father}%0A` +
+                `*वर्ग:* ${s.stuClass}%0A` +
+                `*स्कूल:* ${s.school}%0A` +
+                `*मोबाइल:* ${s.phone}`;
+    window.open(`https://wa.me{ADMIN_WHATSAPP}?text=${msg}`, "_blank");
+  }
+
+  function renderStudentTable() {
+    const list = JSON.parse(localStorage.getItem("exam_students_v1") || "[]");
+    document.getElementById("stuCount").innerText = list.length;
+    const tbody = document.getElementById("studentTableBody");
+    if (list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">अभी कोई छात्र पंजीकृत नहीं है।</td></tr>`;
+      return;
     }
-    function runAge() {
-      var d = document.getElementById("dob").value;
-      var max = parseInt(document.getElementById("cat").value);
-      var r = document.getElementById("res2");
-      r.style.display = "block";
-      if (!d) { r.style.background = "#fff3cd"; r.style.color = "#856404"; r.innerHTML = "⚠️ जन्मतिथि चुनें!"; return; }
-      var age = 2026 - new Date(d).getFullYear();
-      if (new Date(d).getMonth() > 6) age--;
-      if (age >= 21 && age <= max) {
-        r.style.background = "#d4edda"; r.style.color = "#155724"; r.innerHTML = "✅ पात्र (Eligible)! आपकी आयु: " + age + " वर्ष";
-      } else {
-        r.style.background = "#f8d7da"; r.style.color = "#721c24"; r.innerHTML = "❌ अपात्र (Not Eligible)! आयु: " + age + " वर्ष";
-      }
+    tbody.innerHTML = list.map(s => `
+      <tr>
+        <td><strong>${s.rollNo}</strong><br><small>${s.regDate}</small></td>
+        <td><strong>${s.name}</strong><br><small>पिता: ${s.father}</small></td>
+        <td>${s.stuClass}</td>
+        <td>${s.school}<br><small>📞 ${s.phone}</small></td>
+      </tr>
+    `).join("");
+  }
+
+  function downloadStudentCSV() {
+    const list = JSON.parse(localStorage.getItem("exam_students_v1") || "[]");
+    if (list.length === 0) {
+      alert("डाउनलोड करने के लिए कोई छात्र डेटा उपलब्ध नहीं है।");
+      return;
     }
-    function runPass() {
-      var chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789@#$%&";
-      var p = "A9@";
-      for (var i = 0; i < 7; i++) p += chars.charAt(Math.floor(Math.random() * chars.length));
-      document.getElementById("pwOut").value = p;
+    let csv = "\uFEFFRoll Number,Date,Student Name,Father Name,Category,School/College,Phone\n";
+    list.forEach(s => {
+      const cleanSchool = `"${s.school.replace(/"/g, '""')}"`;
+      csv += `${s.rollNo},${s.regDate},"${s.name}","${s.father}","${s.stuClass}",${cleanSchool},${s.phone}\n`;
+    });
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Pragati_Exam_Students_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function clearStudents() {
+    if (confirm("क्या आप वाकई सभी छात्र रिकॉर्ड डिलीट करना चाहते हैं?")) {
+      localStorage.removeItem("exam_students_v1");
+      renderStudentTable();
     }
-    runPass();
-  </script>
+  }
+
+  renderStudentTable();
+</script>
 </body>
 </html>
