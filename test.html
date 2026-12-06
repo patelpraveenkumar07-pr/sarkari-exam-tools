@@ -41,17 +41,15 @@
   import { initializeApp } from "https://gstatic.com";
   import { getFirestore, collection, addDoc, getDocs, serverTimestamp } from "https://gstatic.com";
 
-  // =========================================================
-  // 👇 यहाँ अपना सेव किया हुआ firebaseConfig पेस्ट करें 👇
   const firebaseConfig = {
-    apiKey: "यहाँ_अपनी_API_KEY_डालें",
-    authDomain: "https://firebaseapp.com",
+    apiKey: "AIzaSyBEMLveAdpZc2j1fznEEFpKF4u_-gf4uvw",
+    authDomain: "sarkari-exam-portal.firebaseapp.com",
     projectId: "sarkari-exam-portal",
     storageBucket: "sarkari-exam-portal.firebasestorage.app",
     messagingSenderId: "1087723328312",
-    appId: "यहाँ_अपनी_APP_ID_डालें"
+    appId: "1:1087723328312:web:fcc4448f3cabd3d15727cd",
+    measurementId: "G-KB190Y8KES"
   };
-  // =========================================================
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
@@ -72,7 +70,8 @@
     }
 
     saveBtn.disabled = true;
-    statusMsg.innerText = "डेटा क्लाउड पर भेजा जा रहा है...";
+    statusMsg.style.color = "#1565c0";
+    statusMsg.innerText = "⏳ डेटा क्लाउड पर भेजा जा रहा है...";
 
     try {
       await addDoc(collection(db, "students"), {
@@ -81,6 +80,7 @@
         course: course,
         createdAt: serverTimestamp()
       });
+      statusMsg.style.color = "#2e7d32";
       statusMsg.innerText = "✅ सफलतापूर्वक क्लाउड डेटाबेस में सेव हो गया!";
       document.getElementById("studentName").value = "";
       document.getElementById("studentMobile").value = "";
@@ -95,23 +95,27 @@
   // 2. डेटाबेस से लाइव डेटा पढ़कर स्क्रीन पर दिखाने का फंक्शन
   async function loadStudents() {
     studentList.innerHTML = "लोड हो रहा है...";
-    const querySnapshot = await getDocs(collection(db, "students"));
-    studentList.innerHTML = "";
-    
-    if (querySnapshot.empty) {
-      studentList.innerHTML = "<p>अभी कोई रजिस्ट्रेशन नहीं हुआ है। पहला फॉर्म भरें!</p>";
-      return;
-    }
+    try {
+      const querySnapshot = await getDocs(collection(db, "students"));
+      studentList.innerHTML = "";
+      
+      if (querySnapshot.empty) {
+        studentList.innerHTML = "<p>अभी कोई रजिस्ट्रेशन नहीं हुआ है। पहला फॉर्म भरें!</p>";
+        return;
+      }
 
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
-      studentList.innerHTML += `
-        <div class="card">
-          <strong>👤 ${data.name}</strong><br>
-          📱 मोबाइल: ${data.mobile} | 📚 कोर्स: ${data.course}
-        </div>
-      `;
-    });
+      querySnapshot.forEach((doc) => {
+        const data = doc.data();
+        studentList.innerHTML += `
+          <div class="card">
+            <strong>👤 ${data.name}</strong><br>
+            📱 मोबाइल: ${data.mobile} | 📚 कोर्स: ${data.course}
+          </div>
+        `;
+      });
+    } catch (err) {
+      studentList.innerHTML = "<p style='color:red;'>लोड एरर: " + err.message + "</p>";
+    }
   }
 
   // पेज खुलते ही डेटा लोड करें
