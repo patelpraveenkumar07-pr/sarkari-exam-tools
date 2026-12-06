@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direct API Cloud - Praveen</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #eef2f6; }
+    .box { max-width: 450px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    input, button { width: 100%; padding: 12px; margin: 8px 0; font-size: 16px; box-sizing: border-box; }
+    button { background: #1b5e20; color: #fff; border: none; border-radius: 6px; font-weight: bold; }
+    .item { background: #e8f5e9; padding: 10px; margin-top: 8px; border-radius: 6px; border-left: 4px solid #1b5e20; }
+  </style>
+</head>
+<body>
+<div class="box">
+  <h3>⚡ सुपरफास्ट क्लाउड डेटाबेस (Direct API)</h3>
+  <input type="text" id="sname" placeholder="अपना नाम लिखें">
+  <input type="tel" id="smob" placeholder="मोबाइल नंबर">
+  <button onclick="saveDirect()">सेव करें 🚀</button>
+  <p id="msg" style="font-weight:bold;"></p>
+  <hr>
+  <div id="list">डेटा लोड हो रहा है...</div>
+</div>
+
+<script>
+  const URL = "https://googleapis.com";
+
+  async function saveDirect() {
+    const n = document.getElementById("sname").value.trim();
+    const m = document.getElementById("smob").value.trim();
+    const msg = document.getElementById("msg");
+    if(!n || !m) return alert("नाम और नंबर दोनों भरें!");
+
+    msg.style.color = "blue";
+    msg.innerText = "⏳ भेजा जा रहा है...";
+
+    try {
+      const res = await fetch(URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fields: {
+            name: { stringValue: n },
+            mobile: { stringValue: m }
+          }
+        })
+      });
+      const data = await res.json();
+      if(res.ok) {
+        msg.style.color = "green";
+        msg.innerText = "✅ 100% सेव हो गया!";
+        document.getElementById("sname").value = "";
+        document.getElementById("smob").value = "";
+        loadDirect();
+      } else {
+        msg.style.color = "red";
+        msg.innerText = "❌ एरर: " + (data.error ? data.error.message : "Failed");
+      }
+    } catch(e) {
+      msg.style.color = "red";
+      msg.innerText = "❌ नेटवर्क एरर: " + e.message;
+    }
+  }
+
+  async function loadDirect() {
+    try {
+      const res = await fetch(URL);
+      const data = await res.json();
+      if(!data.documents) {
+        document.getElementById("list").innerHTML = "अभी कोई रिकॉर्ड नहीं है। पहला रिकॉर्ड डालें!";
+        return;
+      }
+      let html = "";
+      data.documents.forEach(doc => {
+        const f = doc.fields;
+        html += `<div class="item">👤 <b>${f.name.stringValue}</b> - 📱 ${f.mobile.stringValue}</div>`;
+      });
+      document.getElementById("list").innerHTML = html;
+    } catch(e) {
+      document.getElementById("list").innerText = "लोड एरर: " + e.message;
+    }
+  }
+  loadDirect();
+</script>
+</body>
+</html>
