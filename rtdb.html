@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praveen Mart - Live Cloud Orders</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; padding: 15px; background: #f0f4f8; margin: 0; }
+    .box { max-width: 480px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    h2 { color: #1b5e20; text-align: center; margin-top: 0; }
+    input, select, button { width: 100%; padding: 12px; margin: 8px 0; font-size: 16px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; }
+    button { background: #2e7d32; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+    .order-card { background: #e8f5e9; padding: 12px; margin-top: 10px; border-radius: 8px; border-left: 5px solid #2e7d32; }
+  </style>
+</head>
+<body>
+<div class="box">
+  <h2>🛒 Praveen Mart - लाइव क्लाउड ऑर्डर</h2>
+  <input type="text" id="cname" placeholder="ग्राहक का नाम">
+  <input type="tel" id="cmob" placeholder="मोबाइल नंबर (10 अंक)" maxlength="10">
+  <select id="citem">
+    <option value="ताज़ा टमाटर (1 Kg) - ₹40">ताज़ा टमाटर (1 Kg) - ₹40</option>
+    <option value="आलू (2 Kg) - ₹50">आलू (2 Kg) - ₹50</option>
+    <option value="प्याज (1 Kg) - ₹35">प्याज (1 Kg) - ₹35</option>
+  </select>
+  <button onclick="placeOrder()">ऑर्डर बुक करें 🚀</button>
+  <p id="msg" style="font-weight:bold; text-align:center;"></p>
+  <hr>
+  <h3>📦 लाइव ऑर्डर्स (सीधे क्लाउड से):</h3>
+  <div id="orderList">लोड हो रहा है...</div>
+</div>
+
+<script>
+  const DB_URL = "https://firebasedatabase.app";
+
+  async function placeOrder() {
+    const name = document.getElementById("cname").value.trim();
+    const mobile = document.getElementById("cmob").value.trim();
+    const item = document.getElementById("citem").value;
+    const msg = document.getElementById("msg");
+
+    if (!name || mobile.length !== 10) return alert("सही नाम और 10 अंकों का मोबाइल नंबर डालें!");
+
+    msg.style.color = "blue";
+    msg.innerText = "⏳ ऑर्डर सेव हो रहा है...";
+
+    try {
+      const res = await fetch(DB_URL, {
+        method: "POST",
+        body: JSON.stringify({ name, mobile, item, time: new Date().toLocaleTimeString() })
+      });
+      if (res.ok) {
+        msg.style.color = "green";
+        msg.innerText = "✅ ऑर्डर सफलतापूर्वक क्लाउड में सेव हो गया!";
+        document.getElementById("cname").value = "";
+        document.getElementById("cmob").value = "";
+        loadOrders();
+      } else {
+        msg.style.color = "red";
+        msg.innerText = "❌ एरर: अनुमति (Rules) चेक करें!";
+      }
+    } catch (e) {
+      msg.style.color = "red";
+      msg.innerText = "❌ नेटवर्क एरर: " + e.message;
+    }
+  }
+
+  async function loadOrders() {
+    try {
+      const res = await fetch(DB_URL);
+      const data = await res.json();
+      const list = document.getElementById("orderList");
+      if (!data) {
+        list.innerHTML = "अभी कोई ऑर्डर नहीं आया है। पहला ऑर्डर करें!";
+        return;
+      }
+      let html = "";
+      Object.values(data).reverse().forEach(o => {
+        html += `<div class="order-card">👤 <b>${o.name}</b> (${o.mobile})<br>🛍️ ${o.item} <small>⏰ ${o.time}</small></div>`;
+      });
+      list.innerHTML = html;
+    } catch (e) {
+      document.getElementById("orderList").innerText = "लोड एरर: " + e.message;
+    }
+  }
+  loadOrders();
+</script>
+</body>
+</html>
