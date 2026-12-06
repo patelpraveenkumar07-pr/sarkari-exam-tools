@@ -1,88 +1,265 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Praveen Mart - Live Order Engine</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apna Mart - Karchhana Local Store</title>
   <style>
-    body { font-family: 'Segoe UI', sans-serif; padding: 15px; background: #e8f5e9; margin: 0; }
-    .box { max-width: 480px; margin: auto; background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.15); }
-    h2 { color: #1b5e20; text-align: center; margin-top: 0; }
-    input, select, button { width: 100%; padding: 12px; margin: 8px 0; font-size: 16px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; }
-    button { background: #25D366; color: #fff; border: none; font-weight: bold; cursor: pointer; font-size: 17px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
-    .order-item { background: #f1f8e9; border-left: 4px solid #2e7d32; padding: 10px; margin-top: 10px; border-radius: 6px; font-size: 14px; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background: #f4f7f6; color: #222; padding-bottom: 40px; }
+    header { background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; padding: 18px 15px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    header h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    header p { font-size: 0.9rem; opacity: 0.9; }
+    .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+    .section-title { font-size: 1.2rem; color: #0f766e; margin: 20px 0 12px; border-left: 4px solid #0f766e; padding-left: 10px; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+    .card { background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); text-align: center; border: 1px solid #e2e8f0; }
+    .card .icon { font-size: 2.5rem; margin-bottom: 8px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 5px; }
+    .card .price { color: #059669; font-weight: bold; font-size: 1rem; margin-bottom: 12px; }
+    .btn-add { background: #0f766e; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; width: 100%; }
+    .btn-add:hover { background: #115e59; }
+    .box { background: #fff; border-radius: 10px; padding: 18px; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid #cbd5e1; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .qty-controls button { background: #e2e8f0; border: none; width: 28px; height: 28px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+    .qty-controls span { margin: 0 10px; font-weight: bold; }
+    .total-bar { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; color: #0f766e; margin-top: 15px; padding-top: 10px; border-top: 2px dashed #cbd5e1; }
+    .form-group { margin-top: 12px; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
+    .btn-whatsapp { background: #16a34a; color: #fff; border: none; padding: 13px; width: 100%; border-radius: 8px; font-size: 1.05rem; font-weight: bold; margin-top: 15px; cursor: pointer; }
+    .btn-whatsapp:hover { background: #15803d; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .btn-excel { background: #1d4ed8; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .btn-clear { background: #dc2626; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #f1f5f9; }
+    .empty-msg { text-align: center; color: #64748b; padding: 15px; }
   </style>
 </head>
 <body>
-<div class="box">
-  <h2>🛒 Praveen Mart - लाइव ऑर्डर सिस्टम</h2>
-  
-  <input type="text" id="cname" placeholder="ग्राहक का पूरा नाम" required>
-  <input type="tel" id="cmob" placeholder="मोबाइल नंबर (10 अंक)" maxlength="10" required>
-  <select id="citem">
-    <option value="ताज़ा टमाटर (1 Kg) - ₹40">ताज़ा टमाटर (1 Kg) - ₹40</option>
-    <option value="आलू (2 Kg) - ₹50">आलू (2 Kg) - ₹50</option>
-    <option value="प्याज (1 Kg) - ₹35">प्याज (1 Kg) - ₹35</option>
-  </select>
-  <input type="text" id="caddr" placeholder="पूरा पता (गांव / मोहल्ला)" required>
 
-  <button onclick="sendOrder()">📲 WhatsApp पर ऑर्डर कन्फर्म करें 🚀</button>
-  
-  <hr>
-  <h3>📋 आज के कन्फर्म ऑर्डर्स (Admin Record):</h3>
-  <div id="orderHistory">अभी कोई ऑर्डर नहीं है।</div>
+<header>
+  <h1>🛒 Apna Mart (Karchhana Store)</h1>
+  <p>ताज़ी सब्जियां व किराना सामान — सीधा WhatsApp पर ऑर्डर करें</p>
+</header>
+
+<div class="container">
+  <h2 class="section-title">1. सामान चुनें (Products)</h2>
+  <div class="product-grid" id="productList"></div>
+
+  <div class="box">
+    <h2 class="section-title" style="margin-top:0;">2. आपकी टोकरी (Shopping Cart)</h2>
+    <div id="cartContainer"><p class="empty-msg">आपकी टोकरी अभी खाली है। ऊपर से सामान जोड़ें।</p></div>
+    <div class="total-bar">
+      <span>कुल बिल (Total):</span>
+      <span id="totalAmount">₹0</span>
+    </div>
+
+    <div class="form-group">
+      <label>आपका पूरा नाम *</label>
+      <input type="text" id="custName" placeholder="उदा. प्रवीण कुमार" />
+    </div>
+    <div class="form-group">
+      <label>मोबाइल नंबर *</label>
+      <input type="tel" id="custPhone" placeholder="10 अंकों का मोबाइल नंबर" />
+    </div>
+    <div class="form-group">
+      <label>पूरा पता (गाँव / मोहल्ला / लैंडमार्क) *</label>
+      <textarea id="custAddress" rows="2" placeholder="उदा. करछना बाजार, प्रयागराज"></textarea>
+    </div>
+
+    <button class="btn-whatsapp" onclick="placeOrder()">📲 WhatsApp पर ऑर्डर भेजें</button>
+  </div>
+
+  <div class="box">
+    <div class="admin-header">
+      <h2 class="section-title" style="margin:0;">3. Admin Sales Record (लाइव डेटा)</h2>
+      <div>
+        <button class="btn-excel" onclick="downloadCSV()">📥 Download Excel (.CSV)</button>
+        <button class="btn-clear" onclick="clearOrders()">🗑️ साफ़ करें</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>तारीख</th>
+            <th>ग्राहक</th>
+            <th>सामान</th>
+            <th>कुल राशि</th>
+          </tr>
+        </thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+  </div>
 </div>
-
 <script>
-  // आपका WhatsApp नंबर (91 के साथ)
-  const OWNER_WHATSAPP = "917355025513";
+  const WHATSAPP_NUMBER = "917355025513";
 
-  function sendOrder() {
-    const name = document.getElementById("cname").value.trim();
-    const mobile = document.getElementById("cmob").value.trim();
-    const item = document.getElementById("citem").value;
-    const addr = document.getElementById("caddr").value.trim();
+  const products = [
+    { id: 1, name: "ताज़ा आलू (1 Kg)", price: 25, icon: "🥔" },
+    { id: 2, name: "प्याज़ (1 Kg)", price: 35, icon: "🧅" },
+    { id: 3, name: "टमाटर (1 Kg)", price: 40, icon: "🍅" },
+    { id: 4, name: "हरी मिर्च + धनिया", price: 15, icon: "🌶️" },
+    { id: 5, name: "सरसों तेल (1 Litre)", price: 145, icon: "🫗" },
+    { id: 6, name: "आशीर्वाद आटा (5 Kg)", price: 220, icon: "🌾" }
+  ];
 
-    if (!name || mobile.length !== 10 || !addr) {
-      alert("कृपया नाम, 10 अंकों का मोबाइल नंबर और पूरा पता भरें!");
-      return;
-    }
+  let cart = [];
 
-    const orderId = "PM" + Math.floor(1000 + Math.random() * 9000);
-    const time = new Date().toLocaleTimeString();
-
-    // 1. लोकल रिकॉर्ड में सेव करें
-    const orders = JSON.parse(localStorage.getItem("pm_orders") || "[]");
-    orders.unshift({ orderId, name, mobile, item, addr, time });
-    localStorage.setItem("pm_orders", JSON.stringify(orders));
-    renderOrders();
-
-    // 2. सीधा WhatsApp मैसेज तैयार करें
-    const text = `*🛒 नया ऑर्डर - Praveen Mart*%0A` +
-                 `*ऑर्डर ID:* ${orderId}%0A` +
-                 `*ग्राहक:* ${name}%0A` +
-                 `*मोबाइल:* ${mobile}%0A` +
-                 `*सामान:* ${item}%0A` +
-                 `*पता:* ${addr}%0A` +
-                 `*समय:* ${time}`;
-
-    window.open(`https://wa.me{OWNER_WHATSAPP}?text=${text}`, "_blank");
-  }
-
-  function renderOrders() {
-    const orders = JSON.parse(localStorage.getItem("pm_orders") || "[]");
-    const box = document.getElementById("orderHistory");
-    if (orders.length === 0) return;
-    box.innerHTML = orders.map(o => `
-      <div class="order-item">
-        <strong>#${o.orderId} | ${o.name}</strong> (${o.mobile})<br>
-        🛍️ ${o.item}<br>
-        📍 ${o.addr} <small>⏰ ${o.time}</small>
+  function renderProducts() {
+    const list = document.getElementById("productList");
+    list.innerHTML = products.map(p => `
+      <div class="card">
+        <div class="icon">${p.icon}</div>
+        <h3>${p.name}</h3>
+        <div class="price">₹${p.price}</div>
+        <button class="btn-add" onclick="addToCart(${p.id})">+ टोकरी में जोड़ें</button>
       </div>
     `).join("");
   }
 
-  renderOrders();
+  function addToCart(id) {
+    const item = cart.find(c => c.id === id);
+    if (item) {
+      item.qty++;
+    } else {
+      const prod = products.find(p => p.id === id);
+      cart.push({ ...prod, qty: 1 });
+    }
+    renderCart();
+  }
+
+  function changeQty(id, delta) {
+    const index = cart.findIndex(c => c.id === id);
+    if (index > -1) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+    }
+    renderCart();
+  }
+
+  function renderCart() {
+    const container = document.getElementById("cartContainer");
+    const totalEl = document.getElementById("totalAmount");
+    if (cart.length === 0) {
+      container.innerHTML = `<p class="empty-msg">आपकी टोकरी अभी खाली है। ऊपर से सामान जोड़ें।</p>`;
+      totalEl.innerText = "₹0";
+      return;
+    }
+    let total = 0;
+    container.innerHTML = cart.map(item => {
+      const sub = item.price * item.qty;
+      total += sub;
+      return `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong><br>
+            <small>₹${item.price} x ${item.qty} = ₹${sub}</small>
+          </div>
+          <div class="qty-controls">
+            <button onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+    totalEl.innerText = "₹" + total;
+  }
+
+  function placeOrder() {
+    if (cart.length === 0) {
+      alert("कृपया पहले टोकरी में कम से कम एक सामान जोड़ें!");
+      return;
+    }
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const address = document.getElementById("custAddress").value.trim();
+
+    if (!name || !phone || !address) {
+      alert("कृपया अपना नाम, मोबाइल नंबर और पूरा पता भरें।");
+      return;
+    }
+
+    const orderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+    const dateStr = new Date().toLocaleDateString("hi-IN");
+    let total = 0;
+    const itemSummary = cart.map(i => {
+      total += i.price * i.qty;
+      return `${i.name} (${i.qty})`;
+    }).join(", ");
+
+    const orders = JSON.parse(localStorage.getItem("mart_orders_v2") || "[]");
+    orders.unshift({ orderId, date: dateStr, name, phone, address, items: itemSummary, total });
+    localStorage.setItem("mart_orders_v2", JSON.stringify(orders));
+    renderAdminTable();
+
+    const msg = `*नया ऑर्डर - Apna Mart*%0A` +
+                `*Order ID:* ${orderId}%0A` +
+                `*नाम:* ${name}%0A` +
+                `*मोबाइल:* ${phone}%0A` +
+                `*पता:* ${address}%0A` +
+                `*सामान:* ${itemSummary}%0A` +
+                `*कुल बिल:* ₹${total}`;
+
+    window.open(`https://wa.me{WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    cart = [];
+    renderCart();
+  }
+
+  function renderAdminTable() {
+    const orders = JSON.parse(localStorage.getItem("mart_orders_v2") || "[]");
+    const tbody = document.getElementById("adminTableBody");
+    if (orders.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">अभी कोई ऑर्डर दर्ज नहीं है।</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = orders.map(o => `
+      <tr>
+        <td><strong>${o.orderId}</strong></td>
+        <td>${o.date}</td>
+        <td>${o.name}<br><small>${o.phone}</small></td>
+        <td>${o.items}</td>
+        <td><strong>₹${o.total}</strong></td>
+      </tr>
+    `).join("");
+  }
+
+  function downloadCSV() {
+    const orders = JSON.parse(localStorage.getItem("mart_orders_v2") || "[]");
+    if (orders.length === 0) {
+      alert("डाउनलोड करने के लिए कोई ऑर्डर रिकॉर्ड उपलब्ध नहीं है।");
+      return;
+    }
+    let csv = "\uFEFFOrder ID,Date,Customer Name,Phone,Address,Items,Total Amount (INR)\n";
+    orders.forEach(o => {
+      const cleanAddress = `"${o.address.replace(/"/g, '""')}"`;
+      const cleanItems = `"${o.items.replace(/"/g, '""')}"`;
+      csv += `${o.orderId},${o.date},"${o.name}",${o.phone},${cleanAddress},${cleanItems},${o.total}\n`;
+    });
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Apna_Mart_Orders_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function clearOrders() {
+    if (confirm("क्या आप वाकई सभी पुराने ऑर्डर रिकॉर्ड डिलीट करना चाहते हैं?")) {
+      localStorage.removeItem("mart_orders_v2");
+      renderAdminTable();
+    }
+  }
+
+  renderProducts();
+  renderAdminTable();
 </script>
 </body>
 </html>
