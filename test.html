@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Yojana & Exam Guide - Talent Exam Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 15px; background: #f4f6f9; }
+    .box { background: white; padding: 20px; border-radius: 10px; max-width: 420px; margin: auto; box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
+    .admit-card { border: 2px dashed #0d47a1; padding: 15px; margin-top: 20px; background: #eef6ff; display: none; border-radius: 8px; }
+    .exam-box { display: none; margin-top: 20px; border-top: 2px solid #cbd5e1; padding-top: 15px; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h3 style="color:#0d47a1; text-align:center;">🎓 टैलेंट सर्च एग्जाम पोर्टल (Demo)</h3>
+  
+  <!-- स्टेप 1: रजिस्ट्रेशन -->
+  <input type="text" id="studentName" placeholder="अपना पूरा नाम लिखें" style="width:94%; padding:10px; margin-bottom:10px; border:1px solid #ccc; border-radius:5px;">
+  <input type="text" id="studentCity" placeholder="अपना जिला (जैसे: प्रयागराज)" style="width:94%; padding:10px; margin-bottom:12px; border:1px solid #ccc; border-radius:5px;">
+  
+  <button onclick="generateAdmitCard()" style="background:#16a34a; color:white; padding:11px; width:100%; border:none; border-radius:6px; font-weight:bold; font-size:15px;">रजिस्ट्रेशन करें और एडमिट कार्ड पाएं</button>
+
+  <!-- स्टेप 2: एडमिट कार्ड -->
+  <div id="admitCardBox" class="admit-card">
+    <h4 style="margin:0 0 10px 0; color:#0d47a1; text-align:center;">--- प्रवेश पत्र (ADMIT CARD) ---</h4>
+    <p style="margin:5px 0;"><strong>रोल नंबर:</strong> <span id="rollNo" style="color:#d97706; font-weight:bold;"></span></p>
+    <p style="margin:5px 0;"><strong>अभ्यर्थी का नाम:</strong> <span id="showName"></span></p>
+    <p style="margin:5px 0;"><strong>परीक्षा शहर:</strong> <span id="showCity"></span></p>
+    <button onclick="startExam()" style="background:#0d47a1; color:white; padding:10px; width:100%; border:none; border-radius:5px; margin-top:12px; font-weight:bold;">परीक्षा शुरू करें (Start Exam) ➔</button>
+  </div>
+
+  <!-- स्टेप 3: ऑनलाइन परीक्षा और रिज़ल्ट -->
+  <div id="examBox" class="exam-box">
+    <h4 style="color:#1e293b; margin-top:0;">📝 प्रश्न 1: संगम नगरी के नाम से किस शहर को जाना जाता है?</h4>
+    <select id="q1" style="width:100%; padding:10px; margin-bottom:12px; border-radius:5px;">
+      <option value="">-- अपना उत्तर चुनें --</option>
+      <option value="लखनऊ">लखनऊ</option>
+      <option value="प्रयागराज">प्रयागराज</option>
+      <option value="कानपुर">कानपुर</option>
+    </select>
+
+    <button onclick="submitExam()" style="background:#d97706; color:white; padding:11px; width:100%; border:none; border-radius:6px; font-weight:bold;">पेपर सबमिट करें और रिज़ल्ट देखें</button>
+    <div id="examResult" style="font-weight:bold; color:#15803d; margin-top:14px; font-size:16px; text-align:center;"></div>
+  </div>
+</div>
+
+<script>
+  function generateAdmitCard() {
+    let name = document.getElementById("studentName").value;
+    let city = document.getElementById("studentCity").value;
+
+    if (name === "" || city === "") {
+      alert("कृपया नाम और जिला दोनों भरें!");
+      return;
+    }
+
+    let randomNum = Math.floor(1000 + Math.random() * 9000);
+    document.getElementById("rollNo").innerText = "YEG-" + randomNum;
+    document.getElementById("showName").innerText = name;
+    document.getElementById("showCity").innerText = city;
+    document.getElementById("admitCardBox").style.display = "block";
+  }
+
+  function startExam() {
+    document.getElementById("examBox").style.display = "block";
+  }
+
+  function submitExam() {
+    let ans1 = document.getElementById("q1").value;
+    let studentName = document.getElementById("studentName").value;
+    let roll = document.getElementById("rollNo").innerText;
+    let score = 0;
+
+    if (ans1 === "प्रयागराज") {
+      score = 10;
+    }
+
+    document.getElementById("examResult").innerText = "बधाई हो " + studentName + " (" + roll + ")! आपका स्कोर: " + score + " / 10";
+  }
+</script>
+
+</body>
+</html>
