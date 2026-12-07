@@ -177,17 +177,19 @@
       const btn = document.getElementById('pwaInstallBtn');
       if (btn) btn.style.display = 'inline-block';
     });
-
     async function triggerInstall() {
       if (deferredPrompt) {
         deferredPrompt.prompt();
         const { outcome } = await deferredPrompt.userChoice;
         if (outcome === 'accepted') {
-          document.getElementById('pwaInstallBtn').style.display = 'none';
+          document.getElementById('topInstallBanner').style.display = 'none';
         }
         deferredPrompt = null;
+      } else {
+        showInstallHelp();
       }
     }
+
 
     // Native Android Share + Direct WhatsApp Fallback
     async function shareMyApp() {
