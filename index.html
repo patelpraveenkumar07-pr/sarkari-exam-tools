@@ -123,7 +123,54 @@
     </div>
   </div>
 
-  <footer style="text-align:center; padding:18px; font-size:0.85rem; color:#64748b;">
+    <!-- Share & One-Click App Install Box -->
+  <div style="max-width: 900px; margin: 16px auto; padding: 0 14px;">
+    <div style="background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 16px; border-radius: 14px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+      <h3 style="font-size: 16px; margin-bottom: 6px; color: #facc15;">🚀 Pragati Super Hub को अपने फ़ोन में रखें</h3>
+      <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 12px;">ऑनलाइन शॉपिंग, टैलेंट एग्जाम और सरकारी सेवाओं का अपना देसी सुपर ऐप!</p>
+      
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button id="pwaInstallBtn" onclick="triggerInstall()" style="display: none; background: #22c55e; color: #fff; border: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;">
+          ⬇️ मोबाइल में App Install करें
+        </button>
+        
+        <button onclick="shareMyApp()" style="background: #25D366; color: #fff; border: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;">
+          📲 WhatsApp पर ऐप शेयर करें
+        </button>
+      </div>
+      <p id="installTip" style="font-size: 11px; color: #94a3b8; margin-top: 10px;">💡 अगर Install बटन न दिखे, तो ऊपर 3 डॉट्स (⋮) दबाकर "Add to Home screen" चुनें।</p>
+    </div>
+  </div>
+
+  <script>
+    // One-Click App Install Logic
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('pwaInstallBtn');
+      if (btn) btn.style.display = 'inline-block';
+    });
+
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          document.getElementById('pwaInstallBtn').style.display = 'none';
+        }
+        deferredPrompt = null;
+      }
+    }
+
+    // Direct WhatsApp Share Logic
+    function shareMyApp() {
+      const appUrl = window.location.href;
+      const shareText = "🚀 *Pragati Super Hub* - करछना, प्रयागराज का अपना नया डिजिटल सुपर ऐप!\n\n✅ घर बैठे किराना व सब्ज़ी ऑर्डर (Apna Mart)\n✅ ऑनलाइन टैलेंट एग्जाम व एडमिट कार्ड\n✅ सरकारी योजना व नौकरी अपडेट्स\n\n👇 अभी नीचे दिए लिंक पर क्लिक करें और अपने फ़ोन में App की तरह Install करें:\n" + appUrl;
+      window.open("https://wa.me" + encodeURIComponent(shareText), "_blank");
+    }
+  </script>
+<footer style="text-align:center; padding:18px; font-size:0.85rem; color:#64748b;">
     © 2026 Pragati Super Hub (Praveen Kumar — Karchhana, Prayagraj)
   </footer>
 
