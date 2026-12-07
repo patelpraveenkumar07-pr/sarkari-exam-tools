@@ -51,6 +51,32 @@
   </style>
 </head>
 <body>
+  <!-- Smart Top App Install Banner -->
+  <div id="topInstallBanner" style="background: linear-gradient(90deg, #065f46, #0f766e); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <div style="font-size: 13px; line-height: 1.3;">
+      <strong style="color: #fde047;">📲 Pragati Hub App</strong><br>
+      <span style="font-size: 11px; opacity: 0.95;">फ़ोन में हमेशा के लिए इंस्टॉल करें</span>
+    </div>
+    <div style="display: flex; gap: 6px; flex-shrink: 0;">
+      <button onclick="triggerInstall()" style="background: #facc15; color: #0f172a; border: none; padding: 7px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer;">
+        ⬇️ Install करें
+      </button>
+      <button onclick="showInstallHelp()" style="background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 7px 10px; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer;">
+        ? गाइड
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ऐप पहले से इंस्टॉल होने पर टॉप बैनर छुपा दें
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      document.getElementById('topInstallBanner').style.display = 'none';
+    }
+
+    function showInstallHelp() {
+      alert("📱 Pragati Hub App इंस्टॉल करने का तरीका:\n\n1️⃣ अगर यह पेज WhatsApp में खुला है, तो ऊपर 3 डॉट्स (⋮) दबाकर 'Open in Chrome' चुनें।\n2️⃣ Chrome में ऊपर 3 डॉट्स (⋮) दबाकर 'Add to Home screen' पर टैप करें।\n3️⃣ अब 'Install' दबाएं—10 सेकंड में ऐप आपके फ़ोन में आ जाएगा!");
+    }
+  </script>
 
 <div class="app-header">
   <div class="top-row">
