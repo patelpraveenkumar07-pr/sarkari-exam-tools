@@ -84,7 +84,10 @@
       <label>पूरा पता (गाँव / मोहल्ला / लैंडमार्क) *</label>
       <textarea id="custAddress" rows="2" placeholder="उदा. करछना बाजार, प्रयागराज"></textarea>
     </div>
-
+<div class="form-group">
+  <label>पिनकोड, शहर व राज्य (All India) *</label>
+  <input type="text" id="custPin" placeholder="उदा. 211001, प्रयागराज, उत्तर प्रदेश">
+</div>
     <button class="btn-whatsapp" onclick="placeOrder()">📲 WhatsApp पर ऑर्डर भेजें</button>
   </div>
   <div style="text-align:center; margin:15px 0;">
@@ -96,6 +99,10 @@
   <h2 class="section-title">📦 नया सामान जोड़ें / हटाएँ</h2>
   <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
     <input type="text" id="pName" placeholder="सामान का नाम (जैसे: चीनी 1 Kg)" style="flex:2; min-width:140px; padding:8px;">
+    <select id="pCat" style="flex:1; min-width:120px; padding:8px;">
+  <option value="राशन">🌾 अनाज-राशन</option>
+  <option value="सब्ज़ी">🥦 सब्ज़ी-फल</option>
+  <option value="कपड़ा">👕 कपड़ा-फ़ैशन</
     <input type="number" id="pPrice" placeholder="दाम (₹)" style="flex:1; min-width:80px; padding:8px;">
     <input type="text" id="pImg" placeholder="फ़ोटो नाम (जैसे: sugar.jpg)" style="flex:1; min-width:120px; padding:8px;">
     <button onclick="addNewProduct()" style="background:#28a745; color:#fff; border:none; padding:8px 15px; border-radius:5px; cursor:pointer;">+ जोड़ें</button>
@@ -166,9 +173,12 @@ function addNewProduct() {
   const name = document.getElementById('pName').value.trim();
   const price = Number(document.getElementById('pPrice').value);
   const icon = document.getElementById('pImg').value.trim() || '📦';
+   const cat = document.getElementById('pCat').value;
+  
   if (!name || !price) return alert('सामान का नाम और दाम भरें');
-  products.push({ id: Date.now(), name, price, icon });
-  document.getElementById('pName').value = '';
+  
+    products.push({ id: Date.now(), name, price, icon, cat });
+document.getElementById('pName').value = '';
   document.getElementById('pPrice').value = '';
   document.getElementById('pImg').value = '';
   saveAndRefresh();
@@ -274,7 +284,8 @@ function filterProducts() {
     const name = document.getElementById("custName").value.trim();
     const phone = document.getElementById("custPhone").value.trim();
     const address = document.getElementById("custAddress").value.trim();
-
+const pin = document.getElementById("custPin").value.trim();
+  if (pin) address += " | " + pin;
     if (!name || !phone || !address) {
       alert("कृपया अपना नाम, मोबाइल नंबर और पूरा पता भरें।");
       return;
