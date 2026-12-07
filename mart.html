@@ -202,8 +202,11 @@ function filterProducts() {
 
   function renderProducts() {
     const list = document.getElementById("productList");
-      const q = (document.getElementById('searchBox')?.value || '').toLowerCase();
-  list.innerHTML = products.filter(p => p.name.toLowerCase().includes(q) && (activeCat === 'All' || (p.cat || p.name).includes(activeCat))).map(p => `
+  const sb = document.getElementById('searchBox');
+  const q = sb ? sb.value.toLowerCase() : '';
+  const f = products.filter(p => p.name.toLowerCase().includes(q) && (activeCat === 'All' || (p.cat || p.name).includes(activeCat)));
+  list.innerHTML = f.map(p => `
+      
 
       <div class="card">
         <div class="icon">${p.icon}</div>
