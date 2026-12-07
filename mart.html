@@ -207,7 +207,9 @@
                 `*सामान:* ${itemSummary}%0A` +
                 `*कुल बिल:* ₹${total}`;
 
-    window.open(`https://wa.me{WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+window.location.href = "whatsapp://send?phone=917355025513&text=" + msg;
+
+
     cart = [];
     renderCart();
   }
