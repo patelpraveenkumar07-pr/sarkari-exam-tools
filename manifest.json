@@ -1,0 +1,17 @@
+{
+  "name": "Pragati Super Hub - Karchhana",
+  "short_name": "Pragati Hub",
+  "description": "Apna Mart Shopping, Talent Exam & Sarkari Yojana Portal",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
