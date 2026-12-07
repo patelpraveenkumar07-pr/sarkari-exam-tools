@@ -3,223 +3,145 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pragati Talent Exam & Admit Card Portal 2026</title>
+  <meta name="theme-color" content="#0f172a" />
+  <title>Pragati Super Hub - Shopping, Exam & Govt Tools</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
-    body { background: #eef2ff; color: #1e293b; padding-bottom: 40px; }
-    header { background: linear-gradient(135deg, #1e3a8a, #312e81); color: #fff; padding: 20px 15px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
-    header h1 { font-size: 1.45rem; margin-bottom: 5px; }
-    header p { font-size: 0.9rem; opacity: 0.9; }
-    .container { max-width: 850px; margin: 20px auto; padding: 0 15px; }
-    .box { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid #cbd5e1; }
-    .section-title { font-size: 1.15rem; color: #1e3a8a; margin-bottom: 15px; border-left: 4px solid #1e3a8a; padding-left: 10px; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
-    .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
-    .btn-submit { background: #1e3a8a; color: #fff; border: none; padding: 13px; width: 100%; border-radius: 8px; font-size: 1.05rem; font-weight: bold; cursor: pointer; margin-top: 8px; }
-    .btn-submit:hover { background: #172554; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 0; }
+    body { background: #f1f5f9; color: #0f172a; padding-bottom: 50px; }
     
-    /* Admit Card Box */
-    #admitCardSection { display: none; border: 2px dashed #1e3a8a; background: #f8fafc; }
-    .admit-header { text-align: center; border-bottom: 2px solid #1e3a8a; padding-bottom: 10px; margin-bottom: 15px; }
-    .admit-header h2 { color: #1e3a8a; font-size: 1.25rem; }
-    .admit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.95rem; margin-bottom: 15px; }
-    .admit-grid div { background: #fff; padding: 8px 10px; border-radius: 6px; border: 1px solid #e2e8f0; }
-    .btn-wa { background: #16a34a; color: #fff; border: none; padding: 11px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 8px; }
-    .btn-print { background: #475569; color: #fff; border: none; padding: 10px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    /* Top App Bar */
+    .app-header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 20px 16px 26px; border-radius: 0 0 22px 22px; box-shadow: 0 4px 15px rgba(15, 23, 42, 0.25); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.3px; }
+    .brand span { color: #facc15; }
+    .loc-badge { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; }
+    .app-sub { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 14px; }
+    
+    /* Search Box */
+    .search-bar { width: 100%; padding: 11px 14px; border-radius: 10px; border: none; font-size: 0.95rem; outline: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
 
-    /* Admin Table */
-    .admin-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    .btn-excel { background: #047857; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    .btn-clear { background: #dc2626; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
-    th { background: #f1f5f9; }
-    @media print {
-      body * { visibility: hidden; }
-      #admitCardSection, #admitCardSection * { visibility: visible; }
-      #admitCardSection { position: absolute; left: 0; top: 0; width: 100%; border: 2px solid #000; }
-      .no-print { display: none; }
-    }
+    .container { max-width: 900px; margin: 18px auto; padding: 0 15px; }
+    .section-label { font-size: 1.05rem; font-weight: 700; color: #1e293b; margin: 18px 0 10px; display: flex; align-items: center; gap: 6px; }
+
+    /* Main Pillar Cards */
+    .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .pillar-card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; transition: transform 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+    .pillar-card:hover { transform: translateY(-3px); }
+    .badge { display: inline-block; font-size: 0.75rem; font-weight: bold; padding: 3px 9px; border-radius: 12px; margin-bottom: 8px; width: fit-content; }
+    .bg-green { background: #dcfce7; color: #166534; }
+    .bg-blue { background: #dbeafe; color: #1e40af; }
+    .bg-amber { background: #fef3c7; color: #92400e; }
+    .pillar-card h3 { font-size: 1.15rem; margin-bottom: 6px; color: #0f172a; }
+    .pillar-card p { font-size: 0.88rem; color: #475569; line-height: 1.5; margin-bottom: 14px; }
+    .btn-launch { display: block; text-align: center; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 0.92rem; color: #fff; }
+    .btn-mart { background: #0f766e; }
+    .btn-exam { background: #1e3a8a; }
+    .btn-blog { background: #b45309; }
+
+    /* Quick Tools Grid */
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .tool-tile { background: #fff; padding: 14px 10px; border-radius: 12px; text-align: center; text-decoration: none; color: #1e293b; border: 1px solid #cbd5e1; box-shadow: 0 2px 5px rgba(0,0,0,0.04); font-weight: 600; font-size: 0.88rem; }
+    .tool-tile span { display: block; font-size: 1.6rem; margin-bottom: 6px; }
+
+    /* Install Banner */
+    .install-box { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; padding: 16px; border-radius: 12px; margin-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .btn-wa-help { background: #fff; color: #15803d; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; font-size: 0.88rem; }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>🎓 Pragati Talent & Mock Exam 2026</h1>
-  <p>प्रयागराज छात्र प्रतिभा परीक्षा — ऑनलाइन रजिस्ट्रेशन व तुरंत एडमिट कार्ड</p>
-</header>
+<div class="app-header">
+  <div class="top-row">
+    <div class="brand">🚀 Pragati <span>Super Hub</span></div>
+    <div class="loc-badge">📍 करछना, प्रयागराज</div>
+  </div>
+  <p class="app-sub">आपका अपना डिजिटल प्लेटफॉर्म — शॉपिंग, ऑनलाइन परीक्षा, एडमिट कार्ड और सरकारी योजनाएं एक ही जगह</p>
+  <input type="text" id="searchInput" class="search-bar" onkeyup="filterServices()" placeholder="🔍 सर्विस खोजें (जैसे: Mart, Exam, Admit Card, PAN, DL)..." />
+</div>
 
 <div class="container">
-  <div class="box">
-    <h2 class="section-title">1. छात्र पंजीकरण फॉर्म (Student Registration)</h2>
-    <div class="form-group">
-      <label>छात्र का पूरा नाम *</label>
-      <input type="text" id="stuName" placeholder="उदा. प्रवीण कुमार" />
-    </div>
-    <div class="form-group">
-      <label>पिता का नाम *</label>
-      <input type="text" id="fatherName" placeholder="पिता का नाम लिखें" />
-    </div>
-    <div class="form-group">
-      <label>कक्षा / वर्ग चुनें *</label>
-      <select id="stuClass">
-        <option value="Class 9th - 10th">Class 9th - 10th (Junior)</option>
-        <option value="Class 11th - 12th">Class 11th - 12th (Senior)</option>
-        <option value="Graduation / Competitive">Graduation / SSC & UP Police Prep</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>स्कूल / कॉलेज का नाम *</label>
-      <input type="text" id="schoolName" placeholder="उदा. करछना इंटर कॉलेज, प्रयागराज" />
-    </div>
-    <div class="form-group">
-      <label>मोबाइल / WhatsApp नंबर *</label>
-      <input type="tel" id="stuPhone" placeholder="10 अंकों का मोबाइल नंबर" />
-    </div>
-    <button class="btn-submit" onclick="registerStudent()">✅ रजिस्ट्रेशन करें व एडमिट कार्ड पाएं</button>
-  </div>
-
-  <div class="box" id="admitCardSection">
-    <div class="admit-header">
-      <h2>🪪 PROVISIONAL ADMIT CARD 2026</h2>
-      <p>Pragati Talent & Mock Exam Portal (Prayagraj)</p>
-    </div>
-    <div class="admit-grid">
-      <div><strong>रोल नंबर:</strong> <span id="acRoll" style="color:#dc2626;font-weight:bold;"></span></div>
-      <div><strong>पंजीकरण तिथि:</strong> <span id="acDate"></span></div>
-      <div><strong>छात्र का नाम:</strong> <span id="acName"></span></div>
-      <div><strong>पिता का नाम:</strong> <span id="acFather"></span></div>
-      <div><strong>वर्ग (Category):</strong> <span id="acClass"></span></div>
-      <div><strong>मोबाइल:</strong> <span id="acPhone"></span></div>
-      <div style="grid-column: 1 / -1;"><strong>स्कूल/कॉलेज:</strong> <span id="acSchool"></span></div>
-    </div>
-    <button class="btn-wa no-print" onclick="sendAdmitWhatsApp()">📲 एडमिट कार्ड WhatsApp पर भेजें</button>
-    <button class="btn-print no-print" onclick="window.print()">🖨️ एडमिट कार्ड प्रिंट / PDF सेव करें</button>
-  </div>
-
-  <div class="box">
-    <div class="admin-top">
-      <h2 class="section-title" style="margin:0;">2. Admin Student Record (<span id="stuCount">0</span> छात्र)</h2>
+  <div class="section-label">⭐ हमारे मुख्य लाइव प्लेटफॉर्म (Main Services)</div>
+  <div class="pillar-grid" id="serviceList">
+    
+    <div class="pillar-card service-item" data-keywords="mart shop sabzi kirana order cart">
       <div>
-        <button class="btn-excel" onclick="downloadStudentCSV()">📥 Download Excel (.CSV)</button>
-        <button class="btn-clear" onclick="clearStudents()">🗑️ साफ़ करें</button>
+        <span class="badge bg-green">🛒 ई-कॉमर्स स्टोर</span>
+        <h3>Apna Mart (Karchhana Store)</h3>
+        <p>ताज़ी सब्जियां व किराना सामान कार्ट में जोड़ें, ऑटो बिल देखें और सीधे WhatsApp पर ऑर्डर भेजें।</p>
+      </div>
+      <a href="mart.html" class="btn-launch btn-mart">🛍️ स्टोर खोलें (Open Mart) →</a>
+    </div>
+
+    <div class="pillar-card service-item" data-keywords="exam admit card test result student">
+      <div>
+        <span class="badge bg-blue">🎓 छात्र परीक्षा पोर्टल</span>
+        <h3>Talent Exam & Admit Card 2026</h3>
+        <p>ऑनलाइन रजिस्ट्रेशन करें, तुरंत E-Admit Card डाउनलोड करें और 4-स्टेप लाइव परीक्षा देकर रिजल्ट पाएं।</p>
+      </div>
+      <a href="exam.html" class="btn-launch btn-exam">🪪 परीक्षा पोर्टल खोलें →</a>
+    </div>
+
+    <div class="pillar-card service-item" data-keywords="blog yojana driving licence pan rti videsh">
+      <div>
+        <span class="badge bg-amber">📰 सरकारी योजना व जागरूकता</span>
+        <h3>Yojana & Exam Guide (Main Blog)</h3>
+        <p>बिना दलाल के सरकारी काम, RTI, ड्राइविंग लाइसेंस, विदेश नौकरी की सच्चाई और छात्र टूल्स पढ़ें।</p>
+      </div>
+      <a href="https://blogspot.com" target="_blank" class="btn-launch btn-blog">🌐 वेबसाइट पर जाएं →</a>
+    </div>
+
+  </div>
+    <!-- 3-in-1 Tools Section -->
+    <div class="pillar-card service-item" style="border-left: 5px solid #7c3aed;">
+      <div>
+        <span class="badge" style="background:#ede9fe; color:#5b21b6; padding:3px 8px; border-radius:5px; font-size:0.78rem; font-weight:bold;">🛠️ 3-in-1 Student Tools</span>
+        <h3 style="margin:8px 0 5px;">Sarkari Exam & Photo Tools</h3>
+        <p style="font-size:0.88rem; color:#475569; margin-bottom:10px;">Age Calculator, Percentage/CGPA और Photo Resizer एक ही जगह उपयोग करें।</p>
+      </div>
+      <a href="https://blogspot.com" target="_blank" style="display:inline-block; background:#7c3aed; color:#fff; padding:8px 14px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.88rem;">टूल्स खोलें ↗</a>
+    </div>
+
+  </div> <!-- End Main Container -->
+
+  <!-- Live Stats Bar -->
+  <div style="max-width:900px; margin:15px auto; padding:0 15px;">
+    <div style="background:#0f172a; color:#fff; border-radius:10px; padding:15px; display:flex; justify-content:space-around; text-align:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <div style="font-size:1.4rem; font-weight:bold; color:#facc15;" id="totalMartCount">0</div>
+        <div style="font-size:0.82rem; opacity:0.85;">कुल Mart ऑर्डर</div>
+      </div>
+      <div>
+        <div style="font-size:1.4rem; font-weight:bold; color:#4ade80;" id="totalExamCount">0</div>
+        <div style="font-size:0.82rem; opacity:0.85;">कुल पंजीकृत छात्र</div>
+      </div>
+      <div>
+        <div style="font-size:1.4rem; font-weight:bold; color:#38bdf8;">100%</div>
+        <div style="font-size:0.82rem; opacity:0.85;">लाइव & ऑफलाइन रेडी</div>
       </div>
     </div>
-    <div style="overflow-x:auto;">
-      <table>
-        <thead>
-          <tr>
-            <th>Roll No.</th>
-            <th>छात्र का नाम</th>
-            <th>वर्ग</th>
-            <th>स्कूल / मोबाइल</th>
-          </tr>
-        </thead>
-        <tbody id="studentTableBody"></tbody>
-      </table>
-    </div>
   </div>
-</div>
-<script>
-  const ADMIN_WHATSAPP = "917355025513";
-  let lastRegistered = null;
 
-  function registerStudent() {
-    const name = document.getElementById("stuName").value.trim();
-    const father = document.getElementById("fatherName").value.trim();
-    const stuClass = document.getElementById("stuClass").value;
-    const school = document.getElementById("schoolName").value.trim();
-    const phone = document.getElementById("stuPhone").value.trim();
+  <footer style="text-align:center; padding:18px; font-size:0.85rem; color:#64748b;">
+    © 2026 Pragati Super Hub (Praveen Kumar — Karchhana, Prayagraj)
+  </footer>
 
-    if (!name || !father || !school || !phone) {
-      alert("कृपया सभी ज़रूरी जानकारी भरें।");
-      return;
+  <script>
+    // Auto-load Live Counts from LocalStorage
+    const martOrders = JSON.parse(localStorage.getItem("mart_orders_v2") || "[]");
+    const examStudents = JSON.parse(localStorage.getItem("yeg_exam_v2") || "[]");
+    document.getElementById("totalMartCount").innerText = martOrders.length;
+    document.getElementById("totalExamCount").innerText = examStudents.length;
+
+    // Live Search Filter (if search input exists)
+    const searchInput = document.querySelector("input[type='text'], input[type='search']");
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        const q = this.value.toLowerCase();
+        document.querySelectorAll(".service-item").forEach(card => {
+          card.style.display = card.innerText.toLowerCase().includes(q) ? "" : "none";
+        });
+      });
     }
-
-    const rollNo = "PTE26-" + Math.floor(1000 + Math.random() * 9000);
-    const regDate = new Date().toLocaleDateString("hi-IN");
-
-    const studentObj = { rollNo, regDate, name, father, stuClass, school, phone };
-    lastRegistered = studentObj;
-
-    const list = JSON.parse(localStorage.getItem("exam_students_v1") || "[]");
-    list.unshift(studentObj);
-    localStorage.setItem("exam_students_v1", JSON.stringify(list));
-
-    document.getElementById("acRoll").innerText = rollNo;
-    document.getElementById("acDate").innerText = regDate;
-    document.getElementById("acName").innerText = name;
-    document.getElementById("acFather").innerText = father;
-    document.getElementById("acClass").innerText = stuClass;
-    document.getElementById("acPhone").innerText = phone;
-    document.getElementById("acSchool").innerText = school;
-
-    document.getElementById("admitCardSection").style.display = "block";
-    document.getElementById("admitCardSection").scrollIntoView({ behavior: "smooth" });
-
-    renderStudentTable();
-  }
-
-  function sendAdmitWhatsApp() {
-    if (!lastRegistered) return;
-    const s = lastRegistered;
-    const msg = `*नया छात्र रजिस्ट्रेशन - Pragati Exam 2026*%0A` +
-                `*Roll No:* ${s.rollNo}%0A` +
-                `*छात्र का नाम:* ${s.name}%0A` +
-                `*पिता का नाम:* ${s.father}%0A` +
-                `*वर्ग:* ${s.stuClass}%0A` +
-                `*स्कूल:* ${s.school}%0A` +
-                `*मोबाइल:* ${s.phone}`;
-    window.open(`https://wa.me{ADMIN_WHATSAPP}?text=${msg}`, "_blank");
-  }
-
-  function renderStudentTable() {
-    const list = JSON.parse(localStorage.getItem("exam_students_v1") || "[]");
-    document.getElementById("stuCount").innerText = list.length;
-    const tbody = document.getElementById("studentTableBody");
-    if (list.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">अभी कोई छात्र पंजीकृत नहीं है।</td></tr>`;
-      return;
-    }
-    tbody.innerHTML = list.map(s => `
-      <tr>
-        <td><strong>${s.rollNo}</strong><br><small>${s.regDate}</small></td>
-        <td><strong>${s.name}</strong><br><small>पिता: ${s.father}</small></td>
-        <td>${s.stuClass}</td>
-        <td>${s.school}<br><small>📞 ${s.phone}</small></td>
-      </tr>
-    `).join("");
-  }
-
-  function downloadStudentCSV() {
-    const list = JSON.parse(localStorage.getItem("exam_students_v1") || "[]");
-    if (list.length === 0) {
-      alert("डाउनलोड करने के लिए कोई छात्र डेटा उपलब्ध नहीं है।");
-      return;
-    }
-    let csv = "\uFEFFRoll Number,Date,Student Name,Father Name,Category,School/College,Phone\n";
-    list.forEach(s => {
-      const cleanSchool = `"${s.school.replace(/"/g, '""')}"`;
-      csv += `${s.rollNo},${s.regDate},"${s.name}","${s.father}","${s.stuClass}",${cleanSchool},${s.phone}\n`;
-    });
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `Pragati_Exam_Students_${new Date().toISOString().slice(0,10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function clearStudents() {
-    if (confirm("क्या आप वाकई सभी छात्र रिकॉर्ड डिलीट करना चाहते हैं?")) {
-      localStorage.removeItem("exam_students_v1");
-      renderStudentTable();
-    }
-  }
-
-  renderStudentTable();
-</script>
+  </script>
 </body>
 </html>
