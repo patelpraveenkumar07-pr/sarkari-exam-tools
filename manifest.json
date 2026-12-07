@@ -2,7 +2,7 @@
   "name": "Pragati Super Hub",
   "short_name": "Pragati Hub",
   "description": "करछना, प्रयागराज का अपना डिजिटल सुपर ऐप",
-  "start_url": "/sarkari-exam-tools/index.html",
+  "start_url": "/sarkari-exam-tools/",
   "scope": "/sarkari-exam-tools/",
   "display": "standalone",
   "background_color": "#0f172a",
@@ -10,15 +10,15 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' font-size='260' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='Arial, sans-serif' font-weight='bold'%3EP%3C/text%3E%3C/svg%3E",
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAE3SURBVHgB7dAxAQAgEAMh2n9o62HgYQk8m2Q/AAMmAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAAaMAANPAByG0AA2s86O4AAAAASUVORK5CYII=",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' font-size='260' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='Arial, sans-serif' font-weight='bold'%3EP%3C/text%3E%3C/svg%3E",
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAGASURBVHgB7cEBAQAAAIIg/69uSEABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwG8B1+AAAf/0a7EAAAAASUVORK5CYII=",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
