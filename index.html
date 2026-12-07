@@ -163,12 +163,24 @@
       }
     }
 
-    // Direct WhatsApp Share Logic
-    function shareMyApp() {
+    // Native Android Share + Direct WhatsApp Fallback
+    async function shareMyApp() {
       const appUrl = window.location.href;
-      const shareText = "🚀 *Pragati Super Hub* - करछना, प्रयागराज का अपना नया डिजिटल सुपर ऐप!\n\n✅ घर बैठे किराना व सब्ज़ी ऑर्डर (Apna Mart)\n✅ ऑनलाइन टैलेंट एग्जाम व एडमिट कार्ड\n✅ सरकारी योजना व नौकरी अपडेट्स\n\n👇 अभी नीचे दिए लिंक पर क्लिक करें और अपने फ़ोन में App की तरह Install करें:\n" + appUrl;
-      window.open("https://wa.me" + encodeURIComponent(shareText), "_blank");
+      const shareText = "🚀 Pragati Super Hub - करछना, प्रयागराज का अपना नया डिजिटल सुपर ऐप!\n\n✅ घर बैठे किराना व सब्ज़ी ऑर्डर (Apna Mart)\n✅ ऑनलाइन टैलेंट एग्जाम व एडमिट कार्ड\n✅ सरकारी योजना व नौकरी अपडेट्स\n\n👇 अभी नीचे दिए लिंक पर क्लिक करें और अपने फ़ोन में App की तरह Install करें:\n";
+      
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Pragati Super Hub",
+            text: shareText,
+            url: appUrl
+          });
+          return;
+        } catch (err) {}
+      }
+      window.location.href = "whatsapp://send?text=" + encodeURIComponent(shareText + appUrl);
     }
+
   </script>
 <footer style="text-align:center; padding:18px; font-size:0.85rem; color:#64748b;">
     © 2026 Pragati Super Hub (Praveen Kumar — Karchhana, Prayagraj)
