@@ -3,304 +3,265 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yojana & Exam Guide - 4-Step Talent Exam Portal 2026</title>
+  <title>Pragati Hub - Free All-India Mock Test & Certificate</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
     body { background: #f1f5f9; color: #1e293b; padding-bottom: 40px; }
-    header { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); color: #fff; padding: 18px 15px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
-    header h1 { font-size: 1.4rem; margin-bottom: 4px; }
-    header p { font-size: 0.88rem; opacity: 0.92; }
-    .container { max-width: 850px; margin: 18px auto; padding: 0 14px; }
-    .step-bar { display: flex; justify-content: space-between; background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 16px; border: 1px solid #cbd5e1; font-size: 0.82rem; font-weight: bold; text-align: center; }
-    .step-badge { flex: 1; padding: 6px; border-radius: 6px; color: #64748b; }
-    .step-badge.active { background: #1e3a8a; color: #fff; }
-    .box { background: #fff; border-radius: 10px; padding: 18px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); border: 1px solid #cbd5e1; }
-    .section-title { font-size: 1.12rem; color: #1e3a8a; margin-bottom: 14px; border-left: 4px solid #1e3a8a; padding-left: 10px; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
-    .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
-    .btn { border: none; padding: 12px; width: 100%; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 8px; }
-    .btn-primary { background: #1e3a8a; color: #fff; }
-    .btn-success { background: #16a34a; color: #fff; }
-    .btn-dark { background: #334155; color: #fff; }
-    .admit-box { border: 2px dashed #1e3a8a; background: #f8fafc; }
-    .admit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.9rem; margin: 12px 0; }
-    .admit-grid div { background: #fff; padding: 8px; border-radius: 6px; border: 1px solid #e2e8f0; }
-    .q-card { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 12px; }
-    .q-card p { font-weight: 600; margin-bottom: 8px; }
-    .q-card label { display: block; padding: 6px 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 6px; cursor: pointer; font-size: 0.92rem; }
-    .admin-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .btn-excel { background: #047857; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
-    .btn-clear { background: #dc2626; color: #fff; border: none; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 0.82rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { border: 1px solid #cbd5e1; padding: 7px; text-align: left; }
-    th { background: #f1f5f9; }
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff; padding: 18px 14px; text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+    .header h1 { font-size: 20px; margin-bottom: 4px; }
+    .header p { font-size: 12px; opacity: 0.9; }
+    .container { max-width: 600px; margin: 16px auto; padding: 0 12px; }
+    .card {
+      background: #fff; border-radius: 12px; padding: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07); margin-bottom: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .hidden { display: none; }
+    h2 { font-size: 17px; color: #1e3a8a; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #334155; }
+    input, select {
+      width: 100%; padding: 10px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 14px; margin-bottom: 12px;
+    }
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 8px;
+      font-size: 15px; font-weight: 700; cursor: pointer; color: #fff;
+      background: #2563eb; margin-top: 4px;
+    }
+    .btn-green { background: #16a34a; }
+    .btn-orange { background: #ea580c; }
+
+    /* Quiz Styling */
+    .q-box { background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 14px; border-left: 4px solid #2563eb; }
+    .q-title { font-weight: 700; font-size: 14.5px; margin-bottom: 8px; color: #0f172a; }
+    .opt-label {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 6px;
+      margin-bottom: 6px; font-size: 13.5px; cursor: pointer;
+    }
+    .opt-label input { width: auto; margin: 0; }
+
+    /* Digital Certificate Design */
+    .cert-wrapper {
+      background: #fffdf7; border: 6px double #b45309; padding: 20px 14px;
+      text-align: center; border-radius: 10px; position: relative;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.12); margin-bottom: 16px;
+    }
+    .cert-badge {
+      background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 800;
+      padding: 4px 12px; border-radius: 20px; display: inline-block;
+      border: 1px solid #f59e0b; margin-bottom: 8px;
+    }
+    .cert-title { font-size: 20px; font-weight: 800; color: #1e3a8a; letter-spacing: 0.5px; }
+    .cert-sub { font-size: 12px; color: #64748b; margin-bottom: 14px; }
+    .cert-name {
+      font-size: 22px; font-weight: 800; color: #b45309;
+      border-bottom: 2px dashed #cbd5e1; display: inline-block;
+      padding: 2px 18px; margin: 8px 0;
+    }
+    .cert-text { font-size: 13.5px; color: #334155; line-height: 1.6; margin: 8px 0; }
+    .cert-stats {
+      display: flex; justify-content: space-around; background: #f8fafc;
+      padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; margin: 12px 0;
+      font-size: 13px;
+    }
+    .cert-footer {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-top: 18px; font-size: 11px; color: #475569; text-align: left;
+    }
+
     @media print {
       body * { visibility: hidden; }
-      #step2Box, #step2Box * { visibility: visible; }
-      #step2Box { position: absolute; left: 0; top: 0; width: 100%; border: 2px solid #000; }
-      .no-print { display: none; }
+      #certArea, #certArea * { visibility: visible; }
+      #certArea { position: fixed; left: 0; top: 0; width: 100%; }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>🎓 Yojana & Exam Guide — Talent Portal 2026</h1>
-  <p>प्रयागराज (करछना) ऑनलाइन छात्र परीक्षा, एडमिट कार्ड व लाइव रिजल्ट पोर्टल</p>
-</header>
-
-<div class="container">
-  <div class="step-bar">
-    <div class="step-badge active" id="sb1">1. रजिस्ट्रेशन</div>
-    <div class="step-badge" id="sb2">2. एडमिट कार्ड</div>
-    <div class="step-badge" id="sb3">3. लाइव परीक्षा</div>
-    <div class="step-badge" id="sb4">4. रिजल्ट</div>
+  <div class="header">
+    <h1>🎓 Pragati Hub Free Mock Test</h1>
+    <p>निःशुल्क ऑनलाइन अभ्यास परीक्षा व तुरंत डिजिटल सर्टिफिकेट</p>
   </div>
 
-  <!-- STEP 1: Registration -->
-  <div class="box" id="step1Box">
-    <h2 class="section-title">Step 1: छात्र पंजीकरण (Student Registration)</h2>
-    <div class="form-group">
-      <label>छात्र का पूरा नाम *</label>
-      <input type="text" id="stuName" placeholder="उदा. प्रवीण कुमार" />
-    </div>
-    <div class="form-group">
-      <label>पिता का नाम *</label>
-      <input type="text" id="fatherName" placeholder="पिता का नाम दर्ज करें" />
-    </div>
-    <div class="form-group">
-      <label>कक्षा / परीक्षा वर्ग *</label>
-      <select id="stuClass">
-        <option value="Junior (Class 9-10)">Junior (Class 9th - 10th)</option>
-        <option value="Senior (Class 11-12)">Senior (Class 11th - 12th)</option>
-        <option value="Competitive (SSC / UP Police)">Competitive (SSC / UP Police)</option>
+  <div class="container">
+    <!-- STEP 1: FREE REGISTRATION -->
+    <div id="step1" class="card">
+      <h2>📝 निःशुल्क परीक्षा पंजीकरण (Free Entry)</h2>
+      <label>छात्र का पूरा नाम (Certificate पर यही नाम आएगा)</label>
+      <input type="text" id="stuName" placeholder="जैसे: प्रवीण कुमार पटेल" />
+
+      <label>जिला / शहर</label>
+      <input type="text" id="stuCity" placeholder="जैसे: प्रयागराज" />
+
+      <label>परीक्षा वर्ग चुनें (Exam Category)</label>
+      <select id="stuExam">
+        <option value="NEET / General Science">NEET / सामान्य विज्ञान (Science)</option>
+        <option value="SSC / UP Police GK">SSC / UP Police सामान्य ज्ञान (GK)</option>
       </select>
-    </div>
-    <div class="form-group">
-      <label>स्कूल / कॉलेज का नाम *</label>
-      <input type="text" id="schoolName" placeholder="उदा. करछना, प्रयागराज" />
-    </div>
-    <div class="form-group">
-      <label>मोबाइल / WhatsApp नंबर *</label>
-      <input type="tel" id="stuPhone" placeholder="10 अंकों का मोबाइल नंबर" />
-    </div>
-    <button class="btn btn-primary" onclick="goToStep2()">✅ रजिस्ट्रेशन करें व एडमिट कार्ड पाएं</button>
-  </div>
 
-  <!-- STEP 2: Admit Card -->
-  <div class="box admit-box" id="step2Box" style="display:none;">
-    <h2 class="section-title" style="text-align:center; border:none; padding:0;">🪪 E-ADMIT CARD 2026 (Provisional)</h2>
-    <div class="admit-grid">
-      <div><strong>Roll No:</strong> <span id="acRoll" style="color:#dc2626;font-weight:bold;"></span></div>
-      <div><strong>Exam Center:</strong> Prayagraj (Karchhana)</div>
-      <div><strong>नाम:</strong> <span id="acName"></span></div>
-      <div><strong>पिता:</strong> <span id="acFather"></span></div>
-      <div><strong>वर्ग:</strong> <span id="acClass"></span></div>
-      <div><strong>मोबाइल:</strong> <span id="acPhone"></span></div>
-      <div style="grid-column: 1 / -1;"><strong>स्कूल/कॉलेज:</strong> <span id="acSchool"></span></div>
+      <button class="btn" onclick="startQuiz()">🚀 निःशुल्क टेस्ट शुरू करें</button>
     </div>
-    <button class="btn btn-success no-print" onclick="startExam()">🚀 Start Live Exam (परीक्षा शुरू करें)</button>
-    <button class="btn btn-dark no-print" onclick="window.print()">🖨️ Print / Save Admit Card PDF</button>
-  </div>
 
-  <!-- STEP 3: Live Exam -->
-  <div class="box" id="step3Box" style="display:none;">
-    <h2 class="section-title">Step 3: लाइव सामान्य ज्ञान परीक्षा (कुल 5 प्रश्न - 10 अंक)</h2>
-    <div id="quizContainer"></div>
-    <button class="btn btn-success" onclick="submitExam()">📊 परीक्षा सबमिट करें व रिजल्ट देखें</button>
-  </div>
+    <!-- STEP 2: LIVE MOCK TEST -->
+    <div id="step2" class="card hidden">
+      <h2 id="quizHeading">⏱️ लाइव मॉक टेस्ट (कुल 5 प्रश्न)</h2>
+      <div id="questionsContainer"></div>
+      <button class="btn btn-green" onclick="submitQuiz()">✅ टेस्ट सबमिट करें व सर्टिफिकेट पाएं</button>
+    </div>
 
-  <!-- STEP 4: Result & Marksheet -->
-  <div class="box" id="step4Box" style="display:none; border: 2px solid #16a34a;">
-    <h2 class="section-title" style="color:#16a34a;">🏆 Step 4: परीक्षा परिणाम (Live Scorecard)</h2>
-    <div id="resultSummary" style="font-size:1rem; line-height:1.8; margin-bottom:12px;"></div>
-    <button class="btn btn-success" onclick="sendResultWhatsApp()">📲 एडमिट कार्ड व रिजल्ट WhatsApp पर भेजें</button>
-    <button class="btn btn-primary" onclick="location.reload()">🔄 नया छात्र रजिस्ट्रेशन करें</button>
-  </div>
+    <!-- STEP 3: INSTANT RESULT & DIGITAL CERTIFICATE -->
+    <div id="step3" class="hidden">
+      <div id="certArea" class="cert-wrapper">
+        <div class="cert-badge">PRAGATI HUB • OFFICIAL MERIT CERTIFICATE</div>
+        <div class="cert-title">CERTIFICATE OF ACHIEVEMENT</div>
+        <div class="cert-sub">प्रगति हब डिजिटल एजुकेशन पोर्टल (प्रयागराज)</div>
 
-  <!-- ADMIN RECORD TABLE -->
-  <div class="box">
-    <div class="admin-top">
-      <h2 class="section-title" style="margin:0;">📋 Admin Student & Result Record (<span id="stuCount">0</span>)</h2>
-      <div>
-        <button class="btn-excel" onclick="downloadExamCSV()">📥 Download Excel (.CSV)</button>
-        <button class="btn-clear" onclick="clearExamRecords()">🗑️ साफ़ करें</button>
+        <p class="cert-text">यह प्रमाणित किया जाता है कि</p>
+        <div class="cert-name" id="cName">छात्र का नाम</div>
+        <p class="cert-text">
+          (निवासी: <strong id="cCity">शहर</strong>) ने <strong id="cExam">परीक्षा</strong> के<br>
+          निःशुल्क ऑनलाइन मॉक टेस्ट में सफलतापूर्वक भाग लिया है।
+        </p>
+
+        <div class="cert-stats">
+          <div>स्कोर<br><strong id="cScore" style="color:#16a34a; font-size:15px;">0/5</strong></div>
+          <div>प्रतिशत<br><strong id="cPercent" style="color:#2563eb; font-size:15px;">0%</strong></div>
+          <div>ग्रेड<br><strong id="cGrade" style="color:#b45309; font-size:15px;">A</strong></div>
+        </div>
+
+        <div class="cert-footer">
+          <div>
+            <strong>सर्टिफिकेट ID:</strong> <span id="cId">PRG26-0000</span><br>
+            <strong>दिनांक:</strong> <span id="cDate">--/--/2026</span>
+          </div>
+          <div style="text-align:right;">
+            <strong style="color:#1e3a8a;">Praveen Kumar Patel</strong><br>
+            Founder, Pragati Hub
+          </div>
+        </div>
       </div>
-    </div>
-    <div style="overflow-x:auto;">
-      <table>
-        <thead>
-          <tr>
-            <th>Roll No</th>
-            <th>छात्र / पिता</th>
-            <th>स्कूल / मोबाइल</th>
-            <th>स्कोर (Score)</th>
-          </tr>
-        </thead>
-        <tbody id="examTableBody"></tbody>
-      </table>
+
+      <button class="btn" onclick="window.print()">🖨️ सर्टिफिकेट डाउनलोड / प्रिंट करें (PDF)</button>
+      <button class="btn btn-green" style="margin-top:8px;" onclick="shareResult()">📲 WhatsApp पर अपना स्कोर शेयर करें</button>
+      <button class="btn btn-orange" style="margin-top:8px;" onclick="location.reload()">🔄 दोबारा टेस्ट दें</button>
     </div>
   </div>
-</div>
-<script>
-  const ADMIN_WA = "917355025513";
-  let currentStudent = null;
+  <script>
+    const quizData = {
+      "NEET / General Science": [
+        { q: "1. मानव शरीर की सबसे बड़ी ग्रंथि (Largest Gland) कौन-सी है?", opts: ["अग्न्याशय (Pancreas)", "यकृत (Liver)", "पीयूष ग्रंथि (Pituitary)", "थायरॉइड"], ans: 1 },
+        { q: "2. कोशिका का 'पावर हाउस' (Powerhouse of Cell) किसे कहा जाता है?", opts: ["राइबोसोम", "लाइसोसोम", "माइटोकॉन्ड्रिया", "केंद्रक"], ans: 2 },
+        { q: "3. रक्त का थक्का जमाने में कौन-सा विटामिन सहायक होता है?", opts: ["विटामिन A", "विटामिन C", "विटामिन D", "विटामिन K"], ans: 3 },
+        { q: "4. प्रकाश वर्ष (Light Year) किसकी इकाई है?", opts: ["समय की", "दूरी की", "प्रकाश की तीव्रता की", "द्रव्यमान की"], ans: 1 },
+        { q: "5. पौधों में जल का परिवहन किस ऊतक द्वारा होता है?", opts: ["फ्लोएम (Phloem)", "जाइलम (Xylem)", "कॉर्टेक्स", "एपिडर्मिस"], ans: 1 }
+      ],
+      "SSC / UP Police GK": [
+        { q: "1. उत्तर प्रदेश का राजकीय वृक्ष क्या है?", opts: ["बरगद", "पीपल", "अशोक", "नीम"], ans: 2 },
+        { q: "2. भारत के संविधान का जनक किसे कहा जाता है?", opts: ["डॉ. राजेंद्र प्रसाद", "डॉ. बी.आर. अम्बेडकर", "पं. जवाहरलाल नेहरू", "सरदार पटेल"], ans: 1 },
+        { q: "3. प्रयागराज में किन तीन नदियों का संगम होता है?", opts: ["गंगा, यमुना, सरस्वती", "गंगा, गोमती, सरयू", "यमुना, चंबल, बेतवा", "गंगा, कोसी, गंडक"], ans: 0 },
+        { q: "4. भारत में 'राष्ट्रीय विज्ञान दिवस' कब मनाया जाता है?", opts: ["15 जनवरी", "28 फरवरी", "5 जून", "14 नवंबर"], ans: 1 },
+        { q: "5. सूर्य के सबसे नजदीक कौन-सा ग्रह है?", opts: ["शुक्र (Venus)", "मंगल (Mars)", "बुध (Mercury)", "शनि (Saturn)"], ans: 2 }
+      ]
+    };
 
-  const questions = [
-    { q: "1. उत्तर प्रदेश का उच्च न्यायालय (High Court) किस शहर में स्थित है?", opts: ["लखनऊ", "प्रयागराज", "वाराणसी", "कानपुर"], ans: 1 },
-    { q: "2. भारतीय संविधान के जनक (Father of Indian Constitution) किसे कहा जाता है?", opts: ["महात्मा गांधी", "डॉ. राजेंद्र प्रसाद", "डॉ. भीमराव अंबेडकर", "पं. नेहरू"], ans: 2 },
-    { q: "3. भारत का राष्ट्रीय खेल दिवस किसकी याद में मनाया जाता है?", opts: ["सचिन तेंदुलकर", "मेजर ध्यानचंद", "मिल्खा सिंह", "कपिल देव"], ans: 1 },
-    { q: "4. कंप्यूटर का मस्तिष्क (Brain of Computer) किसे कहते हैं?", opts: ["Monitor", "Keyboard", "CPU", "Mouse"], ans: 2 },
-    { q: "5. संगम नगरी के नाम से कौन सा शहर प्रसिद्ध है?", opts: ["अयोध्या", "मथुरा", "प्रयागराज", "आगरा"], ans: 2 }
-  ];
+    let currentQuestions = [];
+    let studentInfo = {};
 
-  function setStep(num) {
-    [1,2,3,4].forEach(n => {
-      document.getElementById("sb" + n).classList.toggle("active", n === num);
-    });
-  }
+    function startQuiz() {
+      const name = document.getElementById("stuName").value.trim();
+      const city = document.getElementById("stuCity").value.trim() || "प्रयागराज";
+      const exam = document.getElementById("stuExam").value;
 
-  function goToStep2() {
-    const name = document.getElementById("stuName").value.trim();
-    const father = document.getElementById("fatherName").value.trim();
-    const stuClass = document.getElementById("stuClass").value;
-    const school = document.getElementById("schoolName").value.trim();
-    const phone = document.getElementById("stuPhone").value.trim();
+      if (!name) {
+        alert("कृपया अपना पूरा नाम लिखें ताकि सर्टिफिकेट पर सही नाम छप सके!");
+        return;
+      }
 
-    if (!name || !father || !school || !phone) {
-      alert("कृपया सभी ज़रूरी जानकारी भरें।");
-      return;
+      studentInfo = { name, city, exam };
+      currentQuestions = quizData[exam];
+
+      document.getElementById("quizHeading").innerText = "⏱️ " + exam + " (कुल 5 प्रश्न)";
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      currentQuestions.forEach((item, idx) => {
+        let optsHTML = "";
+        item.opts.forEach((opt, oIdx) => {
+          optsHTML += `
+            <label class="opt-label">
+              <input type="radio" name="q${idx}" value="${oIdx}" />
+              <span>${opt}</span>
+            </label>
+          `;
+        });
+        container.innerHTML += `
+          <div class="q-box">
+            <div class="q-title">${item.q}</div>
+            ${optsHTML}
+          </div>
+        `;
+      });
+
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+      window.scrollTo(0, 0);
     }
 
-    const rollNo = "YEG26-" + Math.floor(10000 + Math.random() * 90000);
-    const regDate = new Date().toLocaleDateString("hi-IN");
+    function submitQuiz() {
+      let score = 0;
+      for (let i = 0; i < currentQuestions.length; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!selected) {
+          alert(`कृपया प्रश्न ${i + 1} का उत्तर चुनें!`);
+          return;
+        }
+        if (parseInt(selected.value) === currentQuestions[i].ans) {
+          score++;
+        }
+      }
 
-    currentStudent = { rollNo, regDate, name, father, stuClass, school, phone, score: "Pending" };
+      const percent = Math.round((score / currentQuestions.length) * 100);
+      let grade = "C (अच्छा प्रयास)";
+      if (percent >= 80) grade = "A+ (उत्कृष्ट)";
+      else if (percent >= 60) grade = "A (बहुत अच्छा)";
+      else if (percent >= 40) grade = "B (सफल)";
 
-    const records = JSON.parse(localStorage.getItem("yeg_exam_v2") || "[]");
-    records.unshift(currentStudent);
-    localStorage.setItem("yeg_exam_v2", JSON.stringify(records));
-    renderExamTable();
+      const certId = "PRG26-" + Math.floor(1000 + Math.random() * 9000);
+      const today = new Date().toLocaleDateString("hi-IN");
 
-    document.getElementById("acRoll").innerText = rollNo;
-    document.getElementById("acName").innerText = name;
-    document.getElementById("acFather").innerText = father;
-    document.getElementById("acClass").innerText = stuClass;
-    document.getElementById("acPhone").innerText = phone;
-    document.getElementById("acSchool").innerText = school;
+      document.getElementById("cName").innerText = studentInfo.name;
+      document.getElementById("cCity").innerText = studentInfo.city;
+      document.getElementById("cExam").innerText = studentInfo.exam;
+      document.getElementById("cScore").innerText = `${score} / ${currentQuestions.length}`;
+      document.getElementById("cPercent").innerText = `${percent}%`;
+      document.getElementById("cGrade").innerText = grade;
+      document.getElementById("cId").innerText = certId;
+      document.getElementById("cDate").innerText = today;
 
-    document.getElementById("step1Box").style.display = "none";
-    document.getElementById("step2Box").style.display = "block";
-    setStep(2);
-  }
+      studentInfo.score = score;
+      studentInfo.percent = percent;
+      studentInfo.certId = certId;
 
-  function startExam() {
-    const container = document.getElementById("quizContainer");
-    container.innerHTML = questions.map((item, idx) => `
-      <div class="q-card">
-        <p>${item.q}</p>
-        ${item.opts.map((opt, oIdx) => `
-          <label><input type="radio" name="q${idx}" value="${oIdx}"> ${opt}</label>
-        `).join("")}
-      </div>
-    `).join("");
-
-    document.getElementById("step2Box").style.display = "none";
-    document.getElementById("step3Box").style.display = "block";
-    setStep(3);
-  }
-
-  function submitExam() {
-    let correct = 0;
-    questions.forEach((item, idx) => {
-      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
-      if (selected && parseInt(selected.value) === item.ans) correct++;
-    });
-
-    const marks = correct * 2;
-    const totalMarks = questions.length * 2;
-    const status = marks >= 6 ? "PASS (उत्तीर्ण) 🎉" : "NEED PRACTICE";
-    currentStudent.score = `${marks}/${totalMarks} (${status})`;
-
-    const records = JSON.parse(localStorage.getItem("yeg_exam_v2") || "[]");
-    const idx = records.findIndex(r => r.rollNo === currentStudent.rollNo);
-    if (idx > -1) records[idx].score = currentStudent.score;
-    localStorage.setItem("yeg_exam_v2", JSON.stringify(records));
-    renderExamTable();
-
-    document.getElementById("resultSummary").innerHTML = `
-      <strong>Roll Number:</strong> ${currentStudent.rollNo}<br>
-      <strong>छात्र का नाम:</strong> ${currentStudent.name}<br>
-      <strong>सही उत्तर:</strong> ${correct} / ${questions.length}<br>
-      <strong>प्राप्तांक (Marks):</strong> ${marks} / ${totalMarks}<br>
-      <strong>परिणाम (Status):</strong> <span style="color:#16a34a;font-weight:bold;">${status}</span>
-    `;
-
-    document.getElementById("step3Box").style.display = "none";
-    document.getElementById("step4Box").style.display = "block";
-    setStep(4);
-  }
-
-  function sendResultWhatsApp() {
-    if (!currentStudent) return;
-    const s = currentStudent;
-    const msg = `*Pragati Talent Exam 2026 - Result*%0A` +
-                `*Roll No:* ${s.rollNo}%0A` +
-                `*छात्र:* ${s.name} (पिता: ${s.father})%0A` +
-                `*वर्ग:* ${s.stuClass}%0A` +
-                `*स्कूल:* ${s.school}%0A` +
-                `*मोबाइल:* ${s.phone}%0A` +
-                `*स्कोर:* ${s.score}`;
-    window.open(`https://wa.me{ADMIN_WA}?text=${msg}`, "_blank");
-  }
-
-  function renderExamTable() {
-    const records = JSON.parse(localStorage.getItem("yeg_exam_v2") || "[]");
-    document.getElementById("stuCount").innerText = records.length;
-    const tbody = document.getElementById("examTableBody");
-    if (records.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">अभी कोई छात्र रिकॉर्ड दर्ज नहीं है।</td></tr>`;
-      return;
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("step3").classList.remove("hidden");
+      window.scrollTo(0, 0);
     }
-    tbody.innerHTML = records.map(r => `
-      <tr>
-        <td><strong>${r.rollNo}</strong><br><small>${r.regDate}</small></td>
-        <td><strong>${r.name}</strong><br><small>पिता: ${r.father}</small></td>
-        <td>${r.school}<br><small>📞 ${r.phone}</small></td>
-        <td><strong>${r.score}</strong></td>
-      </tr>
-    `).join("");
-  }
 
-  function downloadExamCSV() {
-    const records = JSON.parse(localStorage.getItem("yeg_exam_v2") || "[]");
-    if (records.length === 0) {
-      alert("डाउनलोड करने के लिए कोई डेटा उपलब्ध नहीं है।");
-      return;
+    function shareResult() {
+      const text = `🎓 *Pragati Hub Free Mock Test Result*\n` +
+                   `👤 नाम: *${studentInfo.name}*\n` +
+                   `📚 परीक्षा: ${studentInfo.exam}\n` +
+                   `🏆 स्कोर: *${studentInfo.score}/5 (${studentInfo.percent}%)*\n` +
+                   `🆔 सर्टिफिकेट ID: ${studentInfo.certId}\n\n` +
+                   `आप भी निःशुल्क टेस्ट देकर अपना डिजिटल सर्टिफिकेट पाएं:\nhttps://github.io`;
+      window.open(`https://wa.me{encodeURIComponent(text)}`, "_blank");
     }
-    let csv = "\uFEFFRoll Number,Date,Student Name,Father Name,Category,School,Phone,Exam Score\n";
-    records.forEach(r => {
-      const cleanSchool = `"${r.school.replace(/"/g, '""')}"`;
-      csv += `${r.rollNo},${r.regDate},"${r.name}","${r.father}","${r.stuClass}",${cleanSchool},${r.phone},"${r.score}"\n`;
-    });
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `YEG_Talent_Exam_Records_${new Date().toISOString().slice(0,10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function clearExamRecords() {
-    if (confirm("क्या आप वाकई सभी छात्र रिकॉर्ड डिलीट करना चाहते हैं?")) {
-      localStorage.removeItem("yeg_exam_v2");
-      renderExamTable();
-    }
-  }
-
-  renderExamTable();
-</script>
+  </script>
 </body>
 </html>
+
